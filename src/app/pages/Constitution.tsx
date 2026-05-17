@@ -1,3 +1,4 @@
+"use client";
 import { useState } from 'react';
 import { Download, FileText, ChevronRight } from 'lucide-react';
 

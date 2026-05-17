@@ -1,3 +1,4 @@
+"use client";
 import { Book, Users, Heart, Award, Church, HandHeart } from 'lucide-react';
 
 const timelineEvents = [

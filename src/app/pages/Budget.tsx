@@ -1,3 +1,4 @@
+"use client";
 import { DollarSign, TrendingUp, Target, PieChart, Lock } from 'lucide-react';
 import { BarChart, Bar, PieChart as RePieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 

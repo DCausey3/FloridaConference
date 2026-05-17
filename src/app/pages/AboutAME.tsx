@@ -1,3 +1,4 @@
+"use client";
 import Link from 'next/link';
 import { BookOpen, Globe, Users, Shield, Star, ChevronRight } from 'lucide-react';
 
