@@ -4,6 +4,7 @@ import { Download, FileText, Search, Calendar, Tag, ChevronRight, Filter } from 
 
 interface Document {
   id: number;
+
   title: string;
   category: string;
   date: string;
