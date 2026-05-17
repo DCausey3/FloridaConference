@@ -1,10 +1,10 @@
 version: 1
-backend:
-  phases:
-    build:
-      commands:
-        - npm ci --legacy-peer-deps
-        - npx ampx pipeline-deploy --app-id $AWS_APP_ID --branch $AWS_BRANCH
+#backend:
+#  phases:
+#    build:
+#      commands:
+#        - npm ci --legacy-peer-deps
+#        - npx ampx pipeline-deploy --app-id $AWS_APP_ID --branch $AWS_BRANCH
 frontend:
   phases:
     preBuild:
