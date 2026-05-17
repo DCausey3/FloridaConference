@@ -10,6 +10,17 @@ interface HeroProps {
     onNavigate: (page: Page) => void;
 }
 
+const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.6,
+            ease: "easeOut" as const,  // 👈 add "as const"
+        },
+    },
+};
 export function Hero({ onNavigate }: HeroProps) {
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -19,14 +30,6 @@ export function Hero({ onNavigate }: HeroProps) {
         }
     };
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 15 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.5, ease: "easeOut" }
-        }
-    };
 
     return (
         <section className="bg-white overflow-hidden">
