@@ -19,7 +19,7 @@ const officers: Officer[] = [
     image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop',
     email: 'president@flconferencelay.org',
     phone: '(555) 123-4567',
-    bio: 'Dr. Williams has served the AME Church for over 20 years, bringing dedication and leadership to the Florida Conference Lay Organization.',
+    bio: 'Dr. Williams has served the AME Churches for over 20 years, bringing dedication and leadership to the Florida Conference Lay Organization.',
   },
   {
     id: 2,

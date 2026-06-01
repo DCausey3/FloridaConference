@@ -11,12 +11,12 @@ const sections: Section[] = [
   {
     id: 'article-1',
     title: 'Article I - Name and Purpose',
-    content: 'The name of this organization shall be the Florida Conference Lay Organization of the African Methodist Episcopal Church. The purpose shall be to provide a vehicle through which the laity can participate more fully in the total program of the Church.',
+    content: 'The name of this organization shall be the Florida Conference Lay Organization of the African Methodist Episcopal Churches. The purpose shall be to provide a vehicle through which the laity can participate more fully in the total program of the Churches.',
   },
   {
     id: 'article-2',
     title: 'Article II - Membership',
-    content: 'Membership in this organization shall be open to all lay members of the African Methodist Episcopal Church within the Florida Conference. Each local church shall be entitled to representation based on their membership size.',
+    content: 'Membership in this organization shall be open to all lay members of the African Methodist Episcopal Churches within the Florida Conference. Each local church shall be entitled to representation based on their membership size.',
   },
   {
     id: 'article-3',
@@ -31,7 +31,7 @@ const sections: Section[] = [
   {
     id: 'article-5',
     title: 'Article V - Meetings',
-    content: 'Regular meetings shall be held quarterly or as determined by the Executive Board. The Annual Conference shall be held in conjunction with the Florida Annual Conference of the AME Church.',
+    content: 'Regular meetings shall be held quarterly or as determined by the Executive Board. The Annual Conference shall be held in conjunction with the Florida Annual Conference of the AME Churches.',
   },
   {
     id: 'article-6',

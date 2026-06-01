@@ -1,4 +1,4 @@
-Enhance the current website design for the Florida Conference of the 11th Episcopal District Lay Organization (AME Church). Maintain the existing branding and visual style while improving site architecture, navigation clarity, and usability. The goal is to make the site easier for members and visitors to find important information, documents, and resources.
+Enhance the current website design for the Florida Conference of the 11th Episcopal District Lay Organization (AME Churches). Maintain the existing branding and visual style while improving site architecture, navigation clarity, and usability. The goal is to make the site easier for members and visitors to find important information, documents, and resources.
 1. Navigation Improvements
 Update the primary navigation menu to include the following sections:
 Home
@@ -10,16 +10,16 @@ Contact
 The navigation should be clean, modern, and easy to use on both desktop and mobile devices.
 About Dropdown Structure
 Include the following items:
-About the AME Church
+About the AME Churches
 About the Lay Mission
 Churches Directory
 Florida Conference Constitution
 The dropdown should be well organized and easy to scan, with clear spacing and hover states.
 2. About Section Restructure
 Break the current About page into multiple dedicated pages to improve readability and information organization.
-About the AME Church
+About the AME Churches
 Include sections for:
-History of the AME Church
+History of the AME Churches
 Mission and beliefs
 Structure of the church
 Role of the Episcopal District
@@ -87,7 +87,7 @@ Email
 Phone
 Message
 Also include:
-Church office contact information
+Churches office contact information
 Address and map location
 Social media links
 Office hours (if applicable)

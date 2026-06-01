@@ -15,7 +15,7 @@
 - [x] `src/app/churches/page.tsx` - Churches page
 - [x] `src/app/constitution/page.tsx` - Constitution page
 - [x] `src/app/about/page.tsx` - About page
-- [x] `src/app/about/ame-church/page.tsx` - About AME Church page
+- [x] `src/app/about/ame-church/page.tsx` - About AME Churches page
 - [x] `src/app/about/lay-mission/page.tsx` - About Lay Mission page
 - [x] `src/app/documentation/page.tsx` - Documentation page
 - [x] `src/app/resources/page.tsx` - Resources page

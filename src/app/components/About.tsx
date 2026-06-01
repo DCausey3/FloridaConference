@@ -4,14 +4,14 @@ import { Book, Users, Heart, Award } from 'lucide-react';
 const timeline = [
   {
     year: '1816',
-    title: 'AME Church Founded',
-    description: 'The African Methodist Episcopal Church was founded in Philadelphia by Richard Allen, establishing the first independent Black denomination in the United States.',
+    title: 'AME Churches Founded',
+    description: 'The African Methodist Episcopal Churches was founded in Philadelphia by Richard Allen, establishing the first independent Black denomination in the United States.',
     icon: Book,
   },
   {
     year: '1868',
     title: 'Florida Conference Established',
-    description: 'The Florida Conference was organized, bringing the AME Church ministry to communities throughout the state.',
+    description: 'The Florida Conference was organized, bringing the AME Churches ministry to communities throughout the state.',
     icon: Users,
   },
   {

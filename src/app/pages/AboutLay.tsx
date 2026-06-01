@@ -3,41 +3,23 @@ import Link from 'next/link';
 import {
   Users,
   BookOpen,
-  Heart,
   HandHeart,
   Award,
   Church,
   ChevronRight,
-  Star,
   Target,
   Lightbulb,
 } from 'lucide-react';
 
-const purpose = [
-  {
-    icon: Users,
-    title: 'Unite Lay Members',
-    description:
-      'Bringing together all lay members of the AME Church in Florida under one organized body for collective action and fellowship.',
-  },
-  {
-    icon: BookOpen,
-    title: 'Educate & Equip',
-    description:
-      'Providing training, workshops, and resources to equip lay members for effective ministry and servant leadership.',
-  },
-  {
-    icon: Heart,
-    title: 'Serve the Community',
-    description:
-      'Engaging in community outreach, social justice work, and charitable initiatives that reflect the gospel in action.',
-  },
-  {
-    icon: Star,
-    title: 'Support the Church',
-    description:
-      'Working alongside clergy to strengthen the administrative, financial, and spiritual life of local AME congregations.',
-  },
+const missionObjectives = [
+  "Create a love and appreciation for the History and Principles of African Methodism.",
+  "Keep the memory and legacy of Richard Allen alive.",
+  "Respect constituted authority within the Churches.",
+  "Stimulate and educate the laity in the total program of the Churches.",
+  "Study the Discipline and learn the laws of the Churches.",
+  "Encourage financial support of the Churches's program.",
+  "Teach and practice stewardship while working with youth to teach Methodism.",
+  "Promote social action and community engagement as an extension of the Churches's mission."
 ];
 
 const officers = [
@@ -87,7 +69,7 @@ const programs = [
   },
   {
     icon: Church,
-    title: 'Church Strengthening Initiative',
+    title: 'Churches Strengthening Initiative',
     description:
       'Targeted support for smaller congregations through resource sharing, capacity building, and collaborative ministry.',
     category: 'Support',
@@ -136,29 +118,62 @@ export default function AboutLay() {
         </div>
       </section>
 
-      {/* Purpose */}
+      {/* Mission & Constitutional Purpose */}
       <section className="max-w-7xl mx-auto px-6 py-20">
         <div className="text-center mb-14">
-          <h2 className="text-4xl text-[#0B214A] mb-4">Our Purpose</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            The Florida Conference Lay Organization exists to mobilize lay members for ministry,
-            education, and community engagement within the 11th Episcopal District.
+          <p className="uppercase tracking-[0.25em] text-[#C9A227] font-semibold">
+            Our Mission & Purpose
+          </p>
+
+          <h2 className="text-4xl font-bold text-[#0B214A] mt-3 mb-4">
+            The Constitutional Objectives of the Lay Organization
+          </h2>
+
+          <p className="text-gray-600 max-w-3xl mx-auto">
+            The objectives and purpose of the Lay Organization are outlined in
+            its Constitution and guide our work throughout the Florida Conference
+            and the African Methodist Episcopal Church.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {purpose.map((item, i) => (
-            <div
-              key={i}
-              className="bg-[#F5F5F5] rounded-2xl p-7 hover:bg-white hover:shadow-lg hover:border hover:border-gray-100 transition-all"
-            >
-              <div className="w-12 h-12 rounded-xl bg-[#0B214A] flex items-center justify-center mb-5">
-                <item.icon className="w-6 h-6 text-white" />
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          <div className="bg-[#0B214A] text-white rounded-3xl p-10">
+            <Church className="w-12 h-12 text-[#C9A227] mb-6" />
+
+            <h3 className="text-2xl font-bold mb-4">
+              Our Calling
+            </h3>
+
+            <p className="leading-relaxed text-gray-200">
+              These objectives are best fulfilled when lay members understand
+              the mission of the Church and actively connect that mission to
+              the world around them. Through Christian witness, stewardship,
+              education, and service, we seek to carry the Church into our
+              communities, workplaces, schools, and every place where people gather.
+            </p>
+
+            <blockquote className="mt-8 border-l-4 border-[#C9A227] pl-4 italic text-gray-300">
+              "The church is our community, our job, our school, and wherever
+              we assemble, we carry the church with us."
+            </blockquote>
+          </div>
+
+          <div className="space-y-4">
+            {missionObjectives.map((objective, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex gap-4"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#0B214A] text-white flex items-center justify-center font-bold flex-shrink-0">
+                  {index + 1}
+                </div>
+
+                <p className="text-gray-700 leading-relaxed">
+                  {objective}
+                </p>
               </div>
-              <h3 className="font-semibold text-[#0B214A] mb-3">{item.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
@@ -246,63 +261,63 @@ export default function AboutLay() {
       </section>
 
       {/* Programs & Ministries */}
-      <section className="bg-[#F5F5F5] py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-14">
-            <h2 className="text-4xl text-[#0B214A] mb-4">Programs & Ministries</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Our programming reflects a holistic approach to ministry — spiritual formation,
-              education, and community service working together.
-            </p>
-          </div>
+      {/*<section className="bg-[#F5F5F5] py-20">*/}
+      {/*  <div className="max-w-7xl mx-auto px-6">*/}
+      {/*    <div className="text-center mb-14">*/}
+      {/*      <h2 className="text-4xl text-[#0B214A] mb-4">Programs & Ministries</h2>*/}
+      {/*      <p className="text-gray-600 max-w-2xl mx-auto">*/}
+      {/*        Our programming reflects a holistic approach to ministry — spiritual formation,*/}
+      {/*        education, and community service working together.*/}
+      {/*      </p>*/}
+      {/*    </div>*/}
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {programs.map((program, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow border border-gray-100"
-              >
-                <span className="inline-block text-xs font-semibold text-[#0B214A] bg-[#0B214A]/10 px-3 py-1 rounded-full mb-4">
-                  {program.category}
-                </span>
-                <div className="w-10 h-10 rounded-xl bg-[#0B214A]/10 flex items-center justify-center mb-4">
-                  <program.icon className="w-5 h-5 text-[#0B214A]" />
-                </div>
-                <h3 className="font-semibold text-[#0B214A] mb-2">{program.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{program.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/*    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">*/}
+      {/*      {programs.map((program, i) => (*/}
+      {/*        <div*/}
+      {/*          key={i}*/}
+      {/*          className="bg-white rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow border border-gray-100"*/}
+      {/*        >*/}
+      {/*          <span className="inline-block text-xs font-semibold text-[#0B214A] bg-[#0B214A]/10 px-3 py-1 rounded-full mb-4">*/}
+      {/*            {program.category}*/}
+      {/*          </span>*/}
+      {/*          <div className="w-10 h-10 rounded-xl bg-[#0B214A]/10 flex items-center justify-center mb-4">*/}
+      {/*            <program.icon className="w-5 h-5 text-[#0B214A]" />*/}
+      {/*          </div>*/}
+      {/*          <h3 className="font-semibold text-[#0B214A] mb-2">{program.title}</h3>*/}
+      {/*          <p className="text-gray-600 text-sm leading-relaxed">{program.description}</p>*/}
+      {/*        </div>*/}
+      {/*      ))}*/}
+      {/*    </div>*/}
+      {/*  </div>*/}
+      {/*</section>*/}
 
       {/* Community Initiatives */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="text-center mb-14">
-          <h2 className="text-4xl text-[#0B214A] mb-4">Community Initiatives</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Beyond the church walls, we engage our communities through tangible acts of justice,
-            service, and empowerment.
-          </p>
-        </div>
+      {/*<section className="max-w-7xl mx-auto px-6 py-20">*/}
+      {/*  <div className="text-center mb-14">*/}
+      {/*    <h2 className="text-4xl text-[#0B214A] mb-4">Community Initiatives</h2>*/}
+      {/*    <p className="text-gray-600 max-w-2xl mx-auto">*/}
+      {/*      Beyond the church walls, we engage our communities through tangible acts of justice,*/}
+      {/*      service, and empowerment.*/}
+      {/*    </p>*/}
+      {/*  </div>*/}
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {initiatives.map((item, i) => (
-            <div
-              key={i}
-              className="flex items-start gap-5 bg-[#F5F5F5] rounded-2xl p-7"
-            >
-              <div className="w-10 h-10 rounded-full bg-[#0B214A] text-white flex items-center justify-center flex-shrink-0">
-                <HandHeart className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-[#0B214A] mb-2">{item.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/*  <div className="grid md:grid-cols-2 gap-6">*/}
+      {/*    {initiatives.map((item, i) => (*/}
+      {/*      <div*/}
+      {/*        key={i}*/}
+      {/*        className="flex items-start gap-5 bg-[#F5F5F5] rounded-2xl p-7"*/}
+      {/*      >*/}
+      {/*        <div className="w-10 h-10 rounded-full bg-[#0B214A] text-white flex items-center justify-center flex-shrink-0">*/}
+      {/*          <HandHeart className="w-5 h-5" />*/}
+      {/*        </div>*/}
+      {/*        <div>*/}
+      {/*          <h3 className="font-semibold text-[#0B214A] mb-2">{item.title}</h3>*/}
+      {/*          <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>*/}
+      {/*        </div>*/}
+      {/*      </div>*/}
+      {/*    ))}*/}
+      {/*  </div>*/}
+      {/*</section>*/}
 
       {/* CTA */}
       <section className="max-w-7xl mx-auto px-6 pb-24">

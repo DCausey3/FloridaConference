@@ -39,7 +39,7 @@ export default function Header() {
   }, [pathname]);
 
   const aboutItems = [
-    { path: '/about/ame-church', label: 'About the AME Church', icon: Church },
+    { path: '/about/ame-church', label: 'About the AME Churches', icon: Church },
     { path: '/about/lay-mission', label: 'About the Lay Mission', icon: Users },
     { path: '/churches', label: 'Churches Directory', icon: BookOpen },
     { path: '/constitution', label: 'Florida Conference Constitution', icon: FileText },

@@ -4,18 +4,18 @@ import { Book, Users, Heart, Award, Church, HandHeart } from 'lucide-react';
 const timelineEvents = [
   {
     year: '1787',
-    title: 'AME Church Founded',
-    description: 'Richard Allen and Absalom Jones lead the establishment of the African Methodist Episcopal Church in Philadelphia.',
+    title: 'AME Churches Founded',
+    description: 'Richard Allen and Absalom Jones lead the establishment of the African Methodist Episcopal Churches in Philadelphia.',
   },
   {
     year: '1816',
     title: 'First General Conference',
-    description: 'The AME Church holds its first General Conference, officially organizing the denomination.',
+    description: 'The AME Churches holds its first General Conference, officially organizing the denomination.',
   },
   {
     year: '1865',
     title: 'Post-Civil War Expansion',
-    description: 'The AME Church expands rapidly throughout the South, establishing churches and schools.',
+    description: 'The AME Churches expands rapidly throughout the South, establishing churches and schools.',
   },
   {
     year: '1920',
@@ -62,7 +62,7 @@ const layRoles = [
   },
   {
     icon: Church,
-    title: 'Church Unity',
+    title: 'Churches Unity',
     description: 'Building connections between congregations and fostering fellowship.',
   },
 ];
@@ -80,7 +80,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* AME Church Overview */}
+      {/* AME Churches Overview */}
       <section className="max-w-7xl mx-auto px-6 py-20">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>

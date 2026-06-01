@@ -5,7 +5,7 @@ import '../styles/globals.css';
 
 export const metadata: Metadata = {
   title: 'Florida Conference Lay Organization',
-  description: 'Empowering lay members to serve, lead, and strengthen the African Methodist Episcopal Church throughout the 11th Episcopal District.',
+  description: 'Empowering lay members to serve, lead, and strengthen the African Methodist Episcopal Churches throughout the 11th Episcopal District.',
 };
 
 export default function RootLayout({

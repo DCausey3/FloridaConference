@@ -383,7 +383,7 @@ export default function Contact() {
           </h2>
           <div className="grid md:grid-cols-3 gap-5">
             {[
-              { title: 'Find a Church Near You', desc: 'Browse our directory of AME churches across 10 North Florida counties.', href: '/churches' },
+              { title: 'Find a Churches Near You', desc: 'Browse our directory of AME churches across 10 North Florida counties.', href: '/churches' },
               { title: 'Upcoming Events', desc: 'View our event calendar and register for upcoming conferences and gatherings.', href: '/events' },
               { title: 'Download Documents', desc: 'Access official policies, meeting minutes, and organizational documents.', href: '/documentation' },
             ].map((item, i) => (

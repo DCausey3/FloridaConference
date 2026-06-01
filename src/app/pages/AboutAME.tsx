@@ -7,37 +7,37 @@ const history = [
     year: '1787',
     title: 'Seeds of Freedom',
     description:
-      'Richard Allen and Absalom Jones lead the walkout from St. George\'s Methodist Episcopal Church in Philadelphia, protesting racial segregation during worship.',
+      'Richard Allen and Absalom Jones lead the walkout from St. George\'s Methodist Episcopal Churches in Philadelphia, protesting racial segregation during worship.',
   },
   {
     year: '1794',
-    title: 'Bethel Church Established',
+    title: 'Bethel Churches Established',
     description:
-      'Richard Allen founds Bethel African Methodist Episcopal Church in Philadelphia — the mother church of the entire AME denomination.',
+      'Richard Allen founds Bethel African Methodist Episcopal Churches in Philadelphia — the mother church of the entire AME denomination.',
   },
   {
     year: '1816',
     title: 'First General Conference',
     description:
-      'The AME Church holds its first General Conference, officially organizing the denomination with Richard Allen as the first bishop.',
+      'The AME Churches holds its first General Conference, officially organizing the denomination with Richard Allen as the first bishop.',
   },
   {
     year: '1865',
     title: 'Post-Civil War Expansion',
     description:
-      'Following emancipation, the AME Church expands rapidly throughout the South, planting churches and founding schools and universities.',
+      'Following emancipation, the AME Churches expands rapidly throughout the South, planting churches and founding schools and universities.',
   },
   {
     year: '1900s',
     title: 'Social Justice Leadership',
     description:
-      'The AME Church becomes a cornerstone institution of the Civil Rights Movement, advocating for equality and dignity through legislation and protest.',
+      'The AME Churches becomes a cornerstone institution of the Civil Rights Movement, advocating for equality and dignity through legislation and protest.',
   },
   {
     year: 'Today',
     title: 'Global Witness',
     description:
-      'With over 2.5 million members in 39 districts across the globe, the AME Church continues its mission of liberation and justice.',
+      'With over 2.5 million members in 39 districts across the globe, the AME Churches continues its mission of liberation and justice.',
   },
 ];
 
@@ -86,8 +86,8 @@ const structure = [
     description: 'Each district holds Annual Conferences that oversee local churches, clergy, and district programs.',
   },
   {
-    level: 'Local Church',
-    description: 'The foundation of the AME Church — each congregation is led by a pastor appointed by the presiding elder.',
+    level: 'Local Churches',
+    description: 'The foundation of the AME Churches — each congregation is led by a pastor appointed by the presiding elder.',
   },
 ];
 
@@ -225,7 +225,7 @@ export default function AboutAME() {
         </div>
       </section>
 
-      {/* Church Structure */}
+      {/* Churches Structure */}
       <section className="bg-[#F5F5F5] py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-14">

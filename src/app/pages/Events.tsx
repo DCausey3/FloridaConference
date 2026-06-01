@@ -19,7 +19,7 @@ const events: Event[] = [
     title: 'Quarterly Leadership Meeting',
     date: '2026-02-15',
     time: '10:00 AM - 2:00 PM',
-    location: 'Bethel AME Church, Miami, FL',
+    location: 'Bethel AME Churches, Miami, FL',
     description: 'Quarterly meeting for all lay organization officers and committee chairs to discuss strategic initiatives and upcoming events.',
     attendees: 45,
     category: 'meeting',
