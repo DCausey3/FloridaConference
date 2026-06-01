@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ArrowRight, Info, FileText, Users } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, Variants,easeOut } from "framer-motion";
 
 type Page = 'home' | 'officers' | 'events' | 'resources' | 'about' | 'our-church' | 'budget' | 'donate' | 'churches';
 
@@ -10,18 +10,36 @@ interface HeroProps {
     onNavigate: (page: Page) => void;
 }
 
-const wordVariants = {
-    hidden: { opacity: 0, y: 24 },
+const wordVariants: Variants = {
+    hidden: {
+        opacity: 0,
+        y: 24,
+    },
     visible: (i: number) => ({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: i * 0.12 },
+        transition: {
+            duration: 0.55,
+            ease: [0.22, 1, 0.36, 1],
+            delay: i * 0.12,
+        },
     }),
 };
 
-const fadeUp = (delay = 0) => ({
-    hidden: { opacity: 0, y: 16 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut', delay } },
+const fadeUp = (delay = 0): Variants => ({
+    hidden: {
+        opacity: 0,
+        y: 20,
+    },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.6,
+            ease: easeOut,
+            delay,
+        },
+    },
 });
 
 export function Hero({ onNavigate }: HeroProps) {
