@@ -6,10 +6,10 @@ import {
   Phone,
   MapPin,
   Clock,
-  Facebook,
-  Twitter,
-  Instagram,
-  Youtube,
+  // Facebook, // COMMENTED OUT - Social media section disabled
+  // Twitter,  // COMMENTED OUT - Social media section disabled
+  // Instagram, // COMMENTED OUT - Social media section disabled
+  // Youtube,   // COMMENTED OUT - Social media section disabled
   ChevronRight,
   Send,
   CheckCircle,
@@ -42,12 +42,13 @@ const contactInfo = [
   },
 ];
 
-const socialLinks = [
-  { icon: Facebook, label: 'Facebook', href: 'https://facebook.com', color: 'hover:bg-blue-600' },
-  { icon: Twitter, label: 'Twitter / X', href: 'https://twitter.com', color: 'hover:bg-sky-500' },
-  { icon: Instagram, label: 'Instagram', href: 'https://instagram.com', color: 'hover:bg-pink-600' },
-  { icon: Youtube, label: 'YouTube', href: 'https://youtube.com', color: 'hover:bg-red-600' },
-];
+// SOCIAL LINKS COMMENTED OUT
+// const socialLinks = [
+//   { icon: Facebook, label: 'Facebook', href: 'https://facebook.com', color: 'hover:bg-blue-600' },
+//   { icon: Twitter, label: 'Twitter / X', href: 'https://twitter.com', color: 'hover:bg-sky-500' },
+//   { icon: Instagram, label: 'Instagram', href: 'https://instagram.com', color: 'hover:bg-pink-600' },
+//   { icon: Youtube, label: 'YouTube', href: 'https://youtube.com', color: 'hover:bg-red-600' },
+// ];
 
 const departments = [
   { label: 'General Inquiry', value: 'general' },
@@ -155,7 +156,7 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Social Media */}
+            {/* SOCIAL MEDIA SECTION COMMENTED OUT - Re-enable when social accounts are created
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
                 Follow Us
@@ -175,6 +176,7 @@ export default function Contact() {
                 ))}
               </div>
             </div>
+            */}
 
             {/* Map Placeholder */}
             <div>

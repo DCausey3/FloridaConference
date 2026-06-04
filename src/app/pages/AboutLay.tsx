@@ -328,12 +328,12 @@ export default function AboutLay() {
             Organization today.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/get-involved"
-              className="bg-white text-[#0B214A] px-8 py-3.5 rounded-full font-semibold hover:bg-gray-100 transition-colors"
-            >
-              Get Involved
-            </Link>
+            {/*<Link*/}
+            {/*  href="/get-involved"*/}
+            {/*  className="bg-white text-[#0B214A] px-8 py-3.5 rounded-full font-semibold hover:bg-gray-100 transition-colors"*/}
+            {/*>*/}
+            {/*  Get Involved*/}
+            {/*</Link>*/}
             <Link
               href="/events"
               className="bg-white/10 border border-white/30 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-white/20 transition-colors"

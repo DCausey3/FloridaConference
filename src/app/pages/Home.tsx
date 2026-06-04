@@ -208,12 +208,12 @@ export default function Home() {
                             The Florida Conference Lay Organization is active, growing, and making a real difference. Join us in advancing the mission of the African Methodist Episcopal Church.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link
-                                href="/get-involved"
-                                className="inline-block bg-white text-[#0B214A] px-10 py-4 rounded-xl font-bold hover:bg-gray-100 shadow-md transition-colors text-lg"
-                            >
-                                Get Involved
-                            </Link>
+                            {/*<Link*/}
+                            {/*    href="/get-involved"*/}
+                            {/*    className="inline-block bg-white text-[#0B214A] px-10 py-4 rounded-xl font-bold hover:bg-gray-100 shadow-md transition-colors text-lg"*/}
+                            {/*>*/}
+                            {/*    Get Involved*/}
+                            {/*</Link>*/}
                             <Link
                                 href="/donate"
                                 className="inline-block bg-[#C9A227] text-[#0B214A] px-10 py-4 rounded-xl font-bold hover:bg-[#D4AF37] shadow-md transition-colors text-lg"

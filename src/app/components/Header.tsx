@@ -48,7 +48,7 @@ export default function Header() {
   const mainLinks = [
     { path: '/documentation', label: 'Documentation' },
     { path: '/resources', label: 'Resources' },
-    { path: '/get-involved', label: 'Get Involved' },
+    // { path: '/get-involved', label: 'Get Involved' }, // COMMENTED OUT
     { path: '/contact', label: 'Contact' },
   ];
 

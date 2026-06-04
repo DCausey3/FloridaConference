@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -13,44 +13,7 @@ export default function Footer() {
               Serving the 11th Episcopal District of the African Methodist Episcopal Church
               across North Florida.
             </p>
-            <div className="flex items-center gap-3">
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Twitter"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-              >
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-              >
-                <Youtube className="w-4 h-4" />
-              </a>
-            </div>
+            {/* SOCIAL MEDIA ICONS COMMENTED OUT - Re-enable when social accounts are created */}
           </div>
 
           {/* About */}
@@ -72,7 +35,7 @@ export default function Footer() {
               <li><Link href="/documentation" className="text-gray-300 hover:text-white transition-colors">Documentation</Link></li>
               <li><Link href="/resources" className="text-gray-300 hover:text-white transition-colors">Civic Resources</Link></li>
               <li><Link href="/events" className="text-gray-300 hover:text-white transition-colors">Events</Link></li>
-              <li><Link href="/get-involved" className="text-gray-300 hover:text-white transition-colors">Get Involved</Link></li>
+              {/* <li><Link href="/get-involved" className="text-gray-300 hover:text-white transition-colors">Get Involved</Link></li> */}
               <li><Link href="/donate" className="text-gray-300 hover:text-white transition-colors">Donate</Link></li>
             </ul>
           </div>
