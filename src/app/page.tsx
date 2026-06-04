@@ -1,5 +1,10 @@
-"use client";
+import type { Metadata } from 'next';
 import Home from './pages/Home';
+
+export const metadata: Metadata = {
+  title: 'Florida Conference Lay Organization | Home',
+  description: 'Empowering lay members to serve, lead, and strengthen the African Methodist Episcopal Churches throughout the 11th Episcopal District.',
+};
 
 export default function Page() {
   return <Home />;

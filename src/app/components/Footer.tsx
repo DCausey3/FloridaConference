@@ -67,7 +67,10 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-          <p>&copy; {new Date().getFullYear()} Florida Conference Lay Organization — AME Church. All rights reserved.</p>
+          <div>
+            <p>&copy; {new Date().getFullYear()} Florida Conference Lay Organization — AME Church. All rights reserved.</p>
+            <p className="mt-2 text-xs text-gray-500">Website built by <a href="https://causeyinnovations.com/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">causeyInnovations</a></p>
+          </div>
           <div className="flex items-center gap-6">
             <Link href="/constitution" className="hover:text-white transition-colors">Constitution</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Privacy</Link>
