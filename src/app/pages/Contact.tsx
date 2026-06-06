@@ -2,408 +2,418 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  // Facebook, // COMMENTED OUT - Social media section disabled
-  // Twitter,  // COMMENTED OUT - Social media section disabled
-  // Instagram, // COMMENTED OUT - Social media section disabled
-  // Youtube,   // COMMENTED OUT - Social media section disabled
-  ChevronRight,
-  Send,
-  CheckCircle,
+    Mail,
+    MapPin,
+    ChevronRight,
+    Send,
+    CheckCircle,
+    Video,
+    Copy,
+    Check,
+    FileText,
+    Calendar,
+    BookOpen,
 } from 'lucide-react';
 
+const CONTACT_EMAIL = 'Floridaconferencelayorg@gmail.com';
+const ZOOM_MEETING_ID = '744 813 9338';
+const ZOOM_LINK = `https://us05web.zoom.us/j/${ZOOM_MEETING_ID.replace(/\s/g, '')}`;
+
 const contactInfo = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'info@floridaconferencelay.org',
-    href: 'mailto:info@floridaconferencelay.org',
-  },
-  {
-    icon: Phone,
-    label: 'Phone',
-    value: '(850) 555-0100',
-    href: 'tel:+18505550100',
-  },
-  {
-    icon: MapPin,
-    label: 'Mailing Address',
-    value: 'Florida Conference Lay Organization\nP.O. Box 1234\nPensacola, FL 32501',
-    href: null,
-  },
-  {
-    icon: Clock,
-    label: 'Office Hours',
-    value: 'Monday – Friday\n9:00 AM – 5:00 PM EST',
-    href: null,
-  },
+    {
+        icon: Mail,
+        label: 'Email',
+        value: CONTACT_EMAIL,
+        href: `mailto:${CONTACT_EMAIL}`,
+    },
+    {
+        icon: MapPin,
+        label: 'Mailing Address',
+        value: 'Post Office Box 16532\nTallahassee, Florida 32317',
+        href: null,
+    },
+    {
+        icon: Video,
+        label: 'Zoom — Quarterly Meetings',
+        value: `Meeting ID: ${ZOOM_MEETING_ID}`,
+        href: ZOOM_LINK,
+    },
 ];
 
-// SOCIAL LINKS COMMENTED OUT
-// const socialLinks = [
-//   { icon: Facebook, label: 'Facebook', href: 'https://facebook.com', color: 'hover:bg-blue-600' },
-//   { icon: Twitter, label: 'Twitter / X', href: 'https://twitter.com', color: 'hover:bg-sky-500' },
-//   { icon: Instagram, label: 'Instagram', href: 'https://instagram.com', color: 'hover:bg-pink-600' },
-//   { icon: Youtube, label: 'YouTube', href: 'https://youtube.com', color: 'hover:bg-red-600' },
-// ];
-
 const departments = [
-  { label: 'General Inquiry', value: 'general' },
-  { label: 'Event Information', value: 'events' },
-  { label: 'Membership', value: 'membership' },
-  { label: 'Donations & Giving', value: 'donations' },
-  { label: 'Documentation Request', value: 'documents' },
-  { label: 'Churches Directory', value: 'churches' },
-  { label: 'Scholarships', value: 'scholarships' },
-  { label: 'Media & Press', value: 'media' },
+    { label: 'General Inquiry', value: 'general' },
+    { label: 'Event Information', value: 'events' },
+    { label: 'Membership', value: 'membership' },
+    { label: 'Donations & Giving', value: 'donations' },
+    { label: 'Documentation Request', value: 'documents' },
+    { label: 'Churches Directory', value: 'churches' },
+    { label: 'Scholarships', value: 'scholarships' },
+    { label: 'Media & Press', value: 'media' },
+];
+
+const documents = [
+    {
+        icon: BookOpen,
+        title: 'FCLO Constitution & Bylaws',
+        description: 'The governing document of the Florida Conference Lay Organization.',
+        href: '/documentation',
+    },
+    {
+        icon: FileText,
+        title: 'Lay Benevolence Policy',
+        description: 'Guidelines and policies for lay benevolence support.',
+        href: '/documentation',
+    },
+    {
+        icon: FileText,
+        title: 'History of the FCLO',
+        description: 'A historical record of the Florida Conference Lay Organization.',
+        href: '/documentation',
+    },
 ];
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    department: 'general',
-    subject: '',
-    message: '',
-  });
-  const [submitted, setSubmitted] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        phone: '',
+        department: 'general',
+        subject: '',
+        message: '',
+    });
+    const [errors, setErrors] = useState<Record<string, string>>({});
+    const [copiedId, setCopiedId] = useState(false);
 
-  const validate = () => {
-    const newErrors: Record<string, string> = {};
-    if (!formData.name.trim()) newErrors.name = 'Name is required.';
-    if (!formData.email.trim()) newErrors.email = 'Email is required.';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
-      newErrors.email = 'Please enter a valid email address.';
-    if (!formData.message.trim()) newErrors.message = 'Message is required.';
-    return newErrors;
-  };
+    const validate = () => {
+        const newErrors: Record<string, string> = {};
+        if (!formData.name.trim()) newErrors.name = 'Name is required.';
+        if (!formData.email.trim()) newErrors.email = 'Email is required.';
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
+            newErrors.email = 'Please enter a valid email address.';
+        if (!formData.message.trim()) newErrors.message = 'Message is required.';
+        return newErrors;
+    };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
-    setErrors({});
-    setSubmitted(true);
-  };
+    // mailto: approach — works on Amplify Standard with zero backend
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        const validationErrors = validate();
+        if (Object.keys(validationErrors).length > 0) {
+            setErrors(validationErrors);
+            return;
+        }
+        setErrors({});
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
-  };
+        const subject = encodeURIComponent(
+            formData.subject || `[${departments.find(d => d.value === formData.department)?.label}] Message from ${formData.name}`
+        );
+        const body = encodeURIComponent(
+            `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'Not provided'}\nRegarding: ${departments.find(d => d.value === formData.department)?.label}\n\n${formData.message}`
+        );
 
-  return (
-    <div className="min-h-screen bg-white">
-      {/* Hero */}
-      <section className="bg-[#0B214A] text-white py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center gap-2 text-gray-400 text-sm mb-6">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-white">Contact</span>
-          </div>
-          <h1 className="text-5xl mb-5">Contact Us</h1>
-          <p className="text-xl text-gray-200 max-w-2xl leading-relaxed">
-            We'd love to hear from you. Reach out with questions, prayer requests, event inquiries,
-            or to learn more about getting involved.
-          </p>
-        </div>
-      </section>
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    };
 
-      {/* Main Content */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid lg:grid-cols-3 gap-12">
-          {/* Left Column – Contact Info */}
-          <div className="lg:col-span-1 space-y-8">
-            <div>
-              <h2 className="text-2xl font-semibold text-[#0B214A] mb-6">Get in Touch</h2>
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    ) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+        if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
+    };
 
-              <div className="space-y-5">
-                {contactInfo.map((item, i) => (
-                  <div key={i} className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#0B214A]/10 flex items-center justify-center flex-shrink-0">
-                      <item.icon className="w-5 h-5 text-[#0B214A]" />
+    const handleCopyId = () => {
+        navigator.clipboard.writeText(ZOOM_MEETING_ID);
+        setCopiedId(true);
+        setTimeout(() => setCopiedId(false), 2500);
+    };
+
+    return (
+        <div className="min-h-screen bg-white">
+            {/* Hero */}
+            <section className="bg-[#0B214A] text-white py-20">
+                <div className="max-w-7xl mx-auto px-6">
+                    <div className="flex items-center gap-2 text-gray-400 text-sm mb-6">
+                        <Link href="/" className="hover:text-white transition-colors">Home</Link>
+                        <ChevronRight className="w-4 h-4" />
+                        <span className="text-white">Contact</span>
                     </div>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">
-                        {item.label}
-                      </p>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          className="text-[#0B214A] hover:underline text-sm leading-relaxed"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="text-gray-700 text-sm leading-relaxed whitespace-pre-line">
-                          {item.value}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* SOCIAL MEDIA SECTION COMMENTED OUT - Re-enable when social accounts are created
-            <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
-                Follow Us
-              </h3>
-              <div className="grid grid-cols-2 gap-3">
-                {socialLinks.map((social, i) => (
-                  <a
-                    key={i}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center gap-2.5 bg-[#F5F5F5] text-gray-700 px-4 py-3 rounded-xl text-sm font-medium hover:text-white transition-all ${social.color}`}
-                  >
-                    <social.icon className="w-4 h-4" />
-                    {social.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-            */}
-
-            {/* Map Placeholder */}
-            <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
-                Our Region
-              </h3>
-              <div className="bg-[#F5F5F5] rounded-2xl overflow-hidden aspect-video flex items-center justify-center relative">
-                <svg viewBox="0 0 320 200" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="320" height="200" fill="#F5F5F5" />
-                  <path
-                    d="M 20 100 L 60 75 L 100 68 L 140 72 L 180 80 L 220 84 L 260 88 L 295 98 L 290 135 L 265 150 L 210 158 L 155 162 L 100 157 L 50 143 L 22 122 Z"
-                    fill="#0B214A"
-                    opacity="0.15"
-                    stroke="#0B214A"
-                    strokeWidth="1.5"
-                  />
-                  {[
-                    [40, 100], [80, 96], [120, 108], [160, 112], [200, 116],
-                    [235, 120], [95, 135], [155, 138], [255, 106], [55, 125],
-                  ].map(([cx, cy], i) => (
-                    <circle key={i} cx={cx} cy={cy} r="5" fill="#0B214A" opacity="0.8" />
-                  ))}
-                  <text x="160" y="180" textAnchor="middle" fontSize="11" fill="#0B214A" fontWeight="600">
-                    North Florida — 10 Counties
-                  </text>
-                </svg>
-                <div className="absolute inset-0 flex items-end justify-center pb-2">
-                  <a
-                    href="https://www.google.com/maps/search/AME+Church+Pensacola+FL"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-[#0B214A] font-medium hover:underline"
-                  >
-                    Open in Google Maps →
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column – Contact Form */}
-          <div className="lg:col-span-2">
-            {submitted ? (
-              <div className="flex flex-col items-center justify-center text-center py-20 px-8 bg-[#F5F5F5] rounded-3xl h-full">
-                <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-6">
-                  <CheckCircle className="w-10 h-10 text-green-600" />
-                </div>
-                <h2 className="text-3xl font-semibold text-[#0B214A] mb-3">Message Sent!</h2>
-                <p className="text-gray-600 max-w-md mb-8 leading-relaxed">
-                  Thank you for reaching out to the Florida Conference Lay Organization. We'll get
-                  back to you within 2–3 business days.
-                </p>
-                <button
-                  onClick={() => {
-                    setSubmitted(false);
-                    setFormData({ name: '', email: '', phone: '', department: 'general', subject: '', message: '' });
-                  }}
-                  className="bg-[#0B214A] text-white px-8 py-3.5 rounded-full font-medium hover:bg-[#1a3a6b] transition-colors"
-                >
-                  Send Another Message
-                </button>
-              </div>
-            ) : (
-              <div>
-                <h2 className="text-2xl font-semibold text-[#0B214A] mb-8">Send a Message</h2>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {/* Name */}
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="name">
-                        Full Name <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="e.g. James Thompson"
-                        className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors ${
-                          errors.name ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'
-                        }`}
-                      />
-                      {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
-                    </div>
-
-                    {/* Email */}
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="email">
-                        Email Address <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="e.g. james@example.com"
-                        className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors ${
-                          errors.email ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'
-                        }`}
-                      />
-                      {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {/* Phone */}
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="phone">
-                        Phone Number <span className="text-gray-400 font-normal">(Optional)</span>
-                      </label>
-                      <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        placeholder="e.g. (850) 555-0100"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"
-                      />
-                    </div>
-
-                    {/* Department */}
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="department">
-                        Regarding
-                      </label>
-                      <select
-                        id="department"
-                        name="department"
-                        value={formData.department}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"
-                      >
-                        {departments.map((dept) => (
-                          <option key={dept.value} value={dept.value}>
-                            {dept.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Subject */}
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="subject">
-                      Subject
-                    </label>
-                    <input
-                      id="subject"
-                      name="subject"
-                      type="text"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      placeholder="Brief subject of your message"
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"
-                    />
-                  </div>
-
-                  {/* Message */}
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="message">
-                      Message <span className="text-red-500">*</span>
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={6}
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Write your message here..."
-                      className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors resize-none ${
-                        errors.message ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'
-                      }`}
-                    />
-                    {errors.message && (
-                      <p className="text-red-500 text-xs mt-1">{errors.message}</p>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between gap-6">
-                    <p className="text-gray-500 text-xs">
-                      <span className="text-red-500">*</span> Required fields. We typically respond within 2–3 business days.
+                    <h1 className="text-5xl mb-5">Contact Us</h1>
+                    <p className="text-xl text-gray-200 max-w-2xl leading-relaxed">
+                        We'd love to hear from you. Reach out with questions, prayer requests, event inquiries,
+                        or to learn more about getting involved.
                     </p>
-                    <button
-                      type="submit"
-                      className="flex items-center gap-2.5 bg-[#0B214A] text-white px-8 py-3.5 rounded-full font-medium hover:bg-[#1a3a6b] transition-colors flex-shrink-0"
-                    >
-                      <Send className="w-4 h-4" />
-                      Send Message
-                    </button>
-                  </div>
-                </form>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+                </div>
+            </section>
 
-      {/* Quick Links */}
-      <section className="bg-[#F5F5F5] py-16">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-2xl font-semibold text-[#0B214A] mb-8 text-center">
-            Frequently Asked About
-          </h2>
-          <div className="grid md:grid-cols-3 gap-5">
-            {[
-              { title: 'Find a Churches Near You', desc: 'Browse our directory of AME churches across 10 North Florida counties.', href: '/churches' },
-              { title: 'Upcoming Events', desc: 'View our event calendar and register for upcoming conferences and gatherings.', href: '/events' },
-              { title: 'Download Documents', desc: 'Access official policies, meeting minutes, and organizational documents.', href: '/documentation' },
-            ].map((item, i) => (
-              <Link
-                key={i}
-                href={item.href}
-                className="group bg-white rounded-2xl p-6 border border-gray-200 hover:shadow-md hover:border-[#0B214A]/20 transition-all"
-              >
-                <h3 className="font-semibold text-[#0B214A] mb-2 group-hover:underline">{item.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-3">{item.desc}</p>
-                <span className="text-[#0B214A] text-sm font-medium flex items-center gap-1">
+            {/* Main Content */}
+            <section className="max-w-7xl mx-auto px-6 py-16">
+                <div className="grid lg:grid-cols-3 gap-12">
+
+                    {/* Left Column */}
+                    <div className="lg:col-span-1 space-y-10">
+
+                        {/* Contact Details */}
+                        <div>
+                            <h2 className="text-2xl font-semibold text-[#0B214A] mb-6">Get in Touch</h2>
+                            <div className="space-y-5">
+                                {contactInfo.map((item, i) => (
+                                    <div key={i} className="flex items-start gap-4">
+                                        <div className="w-11 h-11 rounded-xl bg-[#0B214A]/10 flex items-center justify-center flex-shrink-0">
+                                            <item.icon className="w-5 h-5 text-[#0B214A]" />
+                                        </div>
+                                        <div className="flex-1 min-w-0">
+                                            <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">
+                                                {item.label}
+                                            </p>
+                                            {item.href ? (
+                                                <a
+                                                    href={item.href}
+                                                    target={item.href.startsWith('http') ? '_blank' : undefined}
+                                                    rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                                    className="text-[#0B214A] hover:underline text-sm leading-relaxed break-all"
+                                                >
+                                                    {item.value}
+                                                </a>
+                                            ) : (
+                                                <p className="text-gray-700 text-sm leading-relaxed whitespace-pre-line">
+                                                    {item.value}
+                                                </p>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Zoom Card */}
+                        <div className="bg-[#0B214A] rounded-2xl p-6 text-white">
+                            <div className="flex items-center gap-3 mb-4">
+                                <Video className="w-6 h-6 text-[#C9A227]" />
+                                <h3 className="font-bold text-lg">Quarterly Zoom Meetings</h3>
+                            </div>
+                            <p className="text-gray-300 text-sm leading-relaxed mb-5">
+                                Our quarterly lay meetings are hosted on Zoom. All members are welcome. Join using
+                                the meeting ID below or click the link to open Zoom directly.
+                            </p>
+
+                            {/* Meeting ID copy row */}
+                            <div className="bg-white/10 rounded-xl px-4 py-3 flex items-center gap-3 mb-4">
+                <span className="text-white font-mono font-bold tracking-widest flex-1">
+                  {ZOOM_MEETING_ID}
+                </span>
+                                <button
+                                    onClick={handleCopyId}
+                                    className="flex items-center gap-1.5 text-xs font-medium text-[#C9A227] hover:text-white transition-colors flex-shrink-0"
+                                    aria-label="Copy Meeting ID"
+                                >
+                                    {copiedId
+                                        ? <><Check className="w-3.5 h-3.5" /> Copied</>
+                                        : <><Copy className="w-3.5 h-3.5" /> Copy ID</>
+                                    }
+                                </button>
+                            </div>
+
+                            <a
+                                href={ZOOM_LINK}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center justify-center gap-2 w-full bg-[#C9A227] text-[#0B214A] font-semibold py-3 rounded-xl hover:bg-[#d4b03a] transition-colors text-sm"
+                            >
+                                <Video className="w-4 h-4" />
+                                Join Zoom Meeting
+                            </a>
+
+                            <p className="text-gray-400 text-xs mt-3 text-center">
+                                Meeting schedule announced via email. Check upcoming events for dates.
+                            </p>
+                        </div>
+
+                        {/* Documents */}
+                        <div>
+                            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
+                                Key Documents
+                            </h3>
+                            <div className="space-y-3">
+                                {documents.map((doc, i) => (
+                                    <Link
+                                        key={i}
+                                        href={doc.href}
+                                        className="flex items-start gap-3 p-4 bg-[#F5F5F5] rounded-xl hover:bg-[#0B214A]/5 transition-colors group"
+                                    >
+                                        <doc.icon className="w-5 h-5 text-[#0B214A] flex-shrink-0 mt-0.5" />
+                                        <div>
+                                            <p className="text-sm font-semibold text-[#0B214A] group-hover:underline">
+                                                {doc.title}
+                                            </p>
+                                            <p className="text-xs text-gray-500 mt-0.5">{doc.description}</p>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Right Column – Contact Form */}
+                    <div className="lg:col-span-2">
+                        <div>
+                            <h2 className="text-2xl font-semibold text-[#0B214A] mb-2">Send a Message</h2>
+                            <p className="text-gray-500 text-sm mb-8">
+                                Fill out the form below and click <strong>Send Message</strong> — your mail app will
+                                open with everything pre-filled, ready to send directly to us.
+                            </p>
+
+                            <form onSubmit={handleSubmit} className="space-y-6">
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="name">
+                                            Full Name <span className="text-red-500">*</span>
+                                        </label>
+                                        <input
+                                            id="name" name="name" type="text"
+                                            value={formData.name} onChange={handleChange}
+                                            placeholder="e.g. James Thompson"
+                                            className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors ${
+                                                errors.name ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'
+                                            }`}
+                                        />
+                                        {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="email">
+                                            Email Address <span className="text-red-500">*</span>
+                                        </label>
+                                        <input
+                                            id="email" name="email" type="email"
+                                            value={formData.email} onChange={handleChange}
+                                            placeholder="e.g. james@example.com"
+                                            className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors ${
+                                                errors.email ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'
+                                            }`}
+                                        />
+                                        {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                                    </div>
+                                </div>
+
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="phone">
+                                            Phone Number <span className="text-gray-400 font-normal">(Optional)</span>
+                                        </label>
+                                        <input
+                                            id="phone" name="phone" type="tel"
+                                            value={formData.phone} onChange={handleChange}
+                                            placeholder="e.g. (850) 555-0100"
+                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="department">
+                                            Regarding
+                                        </label>
+                                        <select
+                                            id="department" name="department"
+                                            value={formData.department} onChange={handleChange}
+                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"
+                                        >
+                                            {departments.map((dept) => (
+                                                <option key={dept.value} value={dept.value}>{dept.label}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="subject">
+                                        Subject
+                                    </label>
+                                    <input
+                                        id="subject" name="subject" type="text"
+                                        value={formData.subject} onChange={handleChange}
+                                        placeholder="Brief subject of your message"
+                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="message">
+                                        Message <span className="text-red-500">*</span>
+                                    </label>
+                                    <textarea
+                                        id="message" name="message" rows={6}
+                                        value={formData.message} onChange={handleChange}
+                                        placeholder="Write your message here..."
+                                        className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors resize-none ${
+                                            errors.message ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'
+                                        }`}
+                                    />
+                                    {errors.message && (
+                                        <p className="text-red-500 text-xs mt-1">{errors.message}</p>
+                                    )}
+                                </div>
+
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <p className="text-gray-500 text-xs">
+                                        <span className="text-red-500">*</span> Required fields. Clicking Send Message
+                                        will open your email app with your message pre-filled.
+                                    </p>
+                                    <button
+                                        type="submit"
+                                        className="flex items-center gap-2.5 bg-[#0B214A] text-white px-8 py-3.5 rounded-full font-medium hover:bg-[#1a3a6b] transition-colors flex-shrink-0"
+                                    >
+                                        <Send className="w-4 h-4" />
+                                        Send Message
+                                    </button>
+                                </div>
+
+                                {/* Fallback direct email */}
+                                <p className="text-xs text-gray-400 text-center">
+                                    Prefer to email directly?{' '}
+                                    <a
+                                        href={`mailto:${CONTACT_EMAIL}`}
+                                        className="text-[#0B214A] underline hover:text-[#C9A227]"
+                                    >
+                                        {CONTACT_EMAIL}
+                                    </a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Quick Links */}
+            <section className="bg-[#F5F5F5] py-16">
+                <div className="max-w-7xl mx-auto px-6">
+                    <h2 className="text-2xl font-semibold text-[#0B214A] mb-8 text-center">
+                        Frequently Asked About
+                    </h2>
+                    <div className="grid md:grid-cols-3 gap-5">
+                        {[
+                            { title: 'Find a Church Near You', desc: 'Browse our directory of AME churches across North Florida.', href: '/churches', icon: MapPin },
+                            { title: 'Upcoming Events', desc: 'View our event calendar and register for upcoming conferences and gatherings.', href: '/events', icon: Calendar },
+                            { title: 'Download Documents', desc: 'Access the FCLO Constitution, Benevolence Policy, and organizational history.', href: '/documentation', icon: FileText },
+                        ].map((item, i) => (
+                            <Link
+                                key={i}
+                                href={item.href}
+                                className="group bg-white rounded-2xl p-6 border border-gray-200 hover:shadow-md hover:border-[#0B214A]/20 transition-all"
+                            >
+                                <div className="w-10 h-10 rounded-xl bg-[#0B214A]/10 flex items-center justify-center mb-4">
+                                    <item.icon className="w-5 h-5 text-[#0B214A]" />
+                                </div>
+                                <h3 className="font-semibold text-[#0B214A] mb-2 group-hover:underline">{item.title}</h3>
+                                <p className="text-gray-600 text-sm leading-relaxed mb-3">{item.desc}</p>
+                                <span className="text-[#0B214A] text-sm font-medium flex items-center gap-1">
                   Learn More <ChevronRight className="w-4 h-4" />
                 </span>
-              </Link>
-            ))}
-          </div>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
         </div>
-      </section>
-    </div>
-  );
+    );
 }

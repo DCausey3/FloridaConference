@@ -46,15 +46,11 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-gray-300">
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 mt-0.5 flex-shrink-0 text-gray-400" />
-                <span>info@floridaconferencelay.org</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 mt-0.5 flex-shrink-0 text-gray-400" />
-                <span>(850) 555-0100</span>
+                <span>Floridaconferencelayorg@gmail.com</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-gray-400" />
-                <span>Pensacola, FL 32501<br />North Florida, USA</span>
+                <span>Post Office Box 16532<br />Tallahassee, Florida 32317</span>
               </li>
             </ul>
             <Link

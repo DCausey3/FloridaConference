@@ -1,13 +1,25 @@
 "use client";
 
 import Link from 'next/link';
-import { ChevronRight, BookOpen, Church, Calendar } from 'lucide-react';
+import { ChevronRight, BookOpen, Church, Calendar, Video, Copy, Check } from 'lucide-react';
 import PanhandleMap from '../components/PanhandleMap';
 import { Hero } from '../components/Hero';
+import { useState } from 'react';
+
+const ZOOM_MEETING_ID = '744 813 9338';
+const ZOOM_LINK = `https://us05web.zoom.us/j/${ZOOM_MEETING_ID.replace(/\s/g, '')}`;
 
 export default function Home() {
+    const [copiedId, setCopiedId] = useState<number | null>(null);
+
     const handleNavigate = (page: string) => {
         window.location.href = `/${page}`;
+    };
+
+    const handleCopy = (id: number) => {
+        navigator.clipboard.writeText(ZOOM_MEETING_ID);
+        setCopiedId(id);
+        setTimeout(() => setCopiedId(null), 2500);
     };
 
     return (
@@ -141,56 +153,95 @@ export default function Home() {
                     </div>
                 </div>
             </section>
+            <section className="bg-[#0B214A] py-20">
+                <div className="max-w-7xl mx-auto px-6">
+                    <div className="text-center mb-12">
+                        <div className="inline-flex items-center gap-2 bg-[#C9A227]/20 px-4 py-2 rounded-full mb-4">
+                            <Video className="w-4 h-4 text-[#C9A227]" />
+                            <span className="text-sm font-semibold text-[#C9A227]">Virtual Meetings</span>
+                        </div>
+                        <h2 className="text-4xl font-serif text-white mb-3">Quarterly Zoom Meetings</h2>
+                        <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+                            Join your fellow lay members for quarterly business meetings held virtually on Zoom. All members are welcome.
+                        </p>
+                    </div>
 
+                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                        {[
+                            { date: 'March 2026', title: '1st Quarter Business Meeting' },
+                            { date: 'May 2026', title: '2nd Quarter Business Meeting' },
+                            { date: 'August 2026', title: '3rd Quarter Business Meeting' },
+                            { date: 'November 2026', title: '4th Quarter Business Meeting' },
+                        ].map((meeting, idx) => (
+                            <div key={idx} className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-[#C9A227]/30 hover:border-[#C9A227] transition-colors">
+                                <div className="text-[#C9A227] font-bold text-lg mb-1">{meeting.date}</div>
+                                <div className="text-white text-sm">{meeting.title}</div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="bg-white/5 backdrop-blur-sm border border-[#C9A227]/30 rounded-xl p-8">
+                        <div className="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <p className="text-gray-300 text-sm mb-2">MEETING ID</p>
+                                <p className="text-white font-mono font-bold text-2xl mb-4">{ZOOM_MEETING_ID}</p>
+                                <p className="text-gray-400 text-sm">
+                                    Use this meeting ID to join any of our quarterly Zoom meetings. Specific dates and times are announced via email.
+                                </p>
+                            </div>
+                            <div className="flex flex-col gap-3">
+                                <button
+                                    onClick={() => handleCopy(0)}
+                                    className="flex items-center justify-center gap-2 bg-white/10 hover:bg-[#C9A227]/20 text-[#C9A227] font-semibold px-6 py-3 rounded-lg transition-colors border border-[#C9A227]/30"
+                                >
+                                    {copiedId === 0
+                                        ? <><Check className="w-5 h-5" /> Meeting ID Copied</>
+                                        : <><Copy className="w-5 h-5" /> Copy Meeting ID</>}
+                                </button>
+                                <a
+                                    href={ZOOM_LINK}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center justify-center gap-2 bg-[#C9A227] hover:bg-[#d4b03a] text-[#0B214A] font-semibold px-6 py-3 rounded-lg transition-colors"
+                                >
+                                    <Video className="w-5 h-5" />
+                                    Join Zoom Meeting
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="text-center mt-8">
+                        <Link
+                            href="/events"
+                            className="inline-flex items-center gap-2 text-[#C9A227] font-semibold hover:text-white transition-colors"
+                        >
+                            View All Events <ChevronRight className="w-4 h-4" />
+                        </Link>
+                    </div>
+                </div>
+            </section>
             {/* Upcoming Events Preview */}
             <section className="bg-[#F5F5F5] py-24">
                 <div className="max-w-7xl mx-auto px-6">
-                    <div className="flex justify-between items-end mb-12">
-                        <div>
-                            <h2 className="text-4xl font-serif text-[#0B214A] mb-3">Upcoming Events</h2>
-                            <p className="text-gray-600">Join us for fellowship and spiritual growth</p>
-                        </div>
-                        <Link
-                            href="/events"
-                            className="text-[#0B214A] font-medium hover:underline"
-                        >
-                            View All Events →
-                        </Link>
-                    </div>
-
-                    <div className="grid md:grid-cols-3 gap-6">
-                        {[
-                            {
-                                date: 'Feb 15, 2026',
-                                title: 'Quarterly Leadership Meeting',
-                                location: 'Miami, FL',
-                            },
-                            {
-                                date: 'Mar 8, 2026',
-                                title: 'Annual Lay Conference',
-                                location: 'Orlando, FL',
-                            },
-                            {
-                                date: 'Apr 20, 2026',
-                                title: 'Community Outreach Day',
-                                location: 'Jacksonville, FL',
-                            },
-                        ].map((event, index) => (
-                            <div
-                                key={index}
-                                className="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-shadow border border-gray-200"
+                    <div className="text-center">
+                        <h2 className="text-4xl font-serif text-[#0B214A] mb-3">Upcoming Events</h2>
+                        <p className="text-gray-600 text-lg mb-8">Additional event details coming soon</p>
+                        <div className="bg-white rounded-2xl p-12 border border-gray-200 shadow-md">
+                            <Calendar className="w-16 h-16 text-[#C9A227] mx-auto mb-4 opacity-50" />
+                            <p className="text-gray-600 text-lg mb-6">
+                                We're planning exciting conferences, workshops, and community events throughout 2026.
+                            </p>
+                            <p className="text-gray-500 text-sm mb-8">
+                                Check back soon for dates and registration information, or contact us to join our mailing list.
+                            </p>
+                            <Link
+                                href="/events"
+                                className="inline-flex items-center gap-2 bg-[#0B214A] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#1a3a6b] transition-colors"
                             >
-                                <div className="text-[#0B214A] font-semibold mb-3">{event.date}</div>
-                                <h3 className="text-xl text-[#0B214A] font-bold mb-2">{event.title}</h3>
-                                <p className="text-gray-600 text-sm mb-4">{event.location}</p>
-                                <Link
-                                    href="/events"
-                                    className="text-[#0B214A] text-sm font-medium hover:underline"
-                                >
-                                    Learn More →
-                                </Link>
-                            </div>
-                        ))}
+                                View Events Page <ChevronRight className="w-4 h-4" />
+                            </Link>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -225,7 +276,9 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Richard Allen Heritage Section */}
+            {/* Quarterly Zoom Meetings Featured Section */}
+
+            {/* ...existing code... */}
             <section className="bg-[#0B214A] text-white py-20">
                 <div className="max-w-4xl mx-auto px-6">
                     <div className="flex flex-col md:flex-row items-center gap-12">
