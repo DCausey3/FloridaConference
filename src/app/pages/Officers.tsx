@@ -7,6 +7,7 @@ interface Officer {
     title: string;
     email: string;
     phone: string;
+    image?:string;
     bio: string;
     category: 'Conference' | 'District' | 'Connectional';
 }
@@ -47,6 +48,7 @@ const officers: Officer[] = [
         phone: '(555) 123-4567',
         bio: 'President of the Florida Conference Lay Organization.',
         category: 'Conference',
+        image:'/leadership/Druss.png'
     },
     {
         id: 4,
@@ -244,8 +246,12 @@ export default function OfficersAndCommittees() {
                     <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#C9A227] via-[#E4C86D] to-[#C9A227]" />
                     <div className="grid lg:grid-cols-2 gap-10 items-center p-10">
                         {/* Avatar — large */}
-                        <div className="flex items-center justify-center bg-gray-50 rounded-2xl h-[300px] lg:h-[400px]">
-                            <Avatar name={president.name} size="xl" />
+                        <div className="flex items-center justify-center rounded-2xl h-[300px] lg:h-[400px] bg-gradient-to-b from-[#0B214A]/10 to-transparent">
+                            <img
+                                src={president.image}
+                                alt={president.name}
+                                className="h-full w-auto object-contain drop-shadow-lg"
+                            />
                         </div>
 
                         <div>

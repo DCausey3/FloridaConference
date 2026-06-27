@@ -73,21 +73,21 @@ const structure = [
     level: 'General Conference',
     description: 'The supreme governing body meeting every four years, representing all AME churches globally.',
   },
+    {
+        level: 'Annual Conference',
+        description: 'Each district holds Annual Conferences that oversee local churches, clergy, and district programs.',
+    },
   {
-    level: 'Episcopal Districts',
-    description: 'The church is divided into 20 Episcopal Districts, each led by a Presiding Bishop.',
+    level: 'District Conference',
+    description: 'The District Conference provides opportunities for pastors, local preachers and lay workers to evaluate the work of the local churches.',
   },
   {
-    level: '11th Episcopal District',
-    description: 'The 11th District encompasses Florida, led by the Presiding Bishop and administered through Annual Conferences.',
+    level: 'Quarterly Conference',
+    description: 'Held every 3 months is designed to keep the Presiding Elder abreast of the operations of the local church',
   },
   {
-    level: 'Annual Conference',
-    description: 'Each district holds Annual Conferences that oversee local churches, clergy, and district programs.',
-  },
-  {
-    level: 'Local Churches',
-    description: 'The foundation of the AME Churches — each congregation is led by a pastor appointed by the presiding elder.',
+    level: 'Church Conference',
+    description: 'The foundation of the AME Churches — each congregation is led by a pastor appointed by the presiding bishop.  A meeting of members and ministers of the local church to conduct the business of that local church',
   },
 ];
 
@@ -187,43 +187,43 @@ export default function AboutAME() {
       </section>
 
       {/* History Timeline */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="text-center mb-14">
-          <h2 className="text-4xl text-[#0B214A] mb-4">A History of Faith & Courage</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            From a moment of protest to a global movement — the AME Church's journey through history.
-          </p>
-        </div>
+      {/*<section className="max-w-7xl mx-auto px-6 py-20">*/}
+      {/*  <div className="text-center mb-14">*/}
+      {/*    <h2 className="text-4xl text-[#0B214A] mb-4">A History of Faith & Courage</h2>*/}
+      {/*    <p className="text-gray-600 max-w-2xl mx-auto">*/}
+      {/*      From a moment of protest to a global movement — the AME Church's journey through history.*/}
+      {/*    </p>*/}
+      {/*  </div>*/}
 
-        <div className="relative">
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gray-200 -translate-x-1/2" />
+      {/*  <div className="relative">*/}
+      {/*    <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gray-200 -translate-x-1/2" />*/}
 
-          <div className="space-y-10">
-            {history.map((item, i) => (
-              <div
-                key={i}
-                className={`flex flex-col md:flex-row gap-8 items-center ${
-                  i % 2 !== 0 ? 'md:flex-row-reverse' : ''
-                }`}
-              >
-                <div className="flex-1">
-                  <div className="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-lg transition-shadow">
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#0B214A]/60 mb-1 block">
-                      {item.year}
-                    </span>
-                    <h3 className="text-lg font-semibold text-[#0B214A] mb-2">{item.title}</h3>
-                    <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
-                  </div>
-                </div>
-                <div className="hidden md:flex w-10 h-10 rounded-full bg-[#0B214A] border-4 border-white shadow-lg z-10 items-center justify-center flex-shrink-0">
-                  <Star className="w-4 h-4 text-white" />
-                </div>
-                <div className="flex-1 hidden md:block" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/*    <div className="space-y-10">*/}
+      {/*      {history.map((item, i) => (*/}
+      {/*        <div*/}
+      {/*          key={i}*/}
+      {/*          className={`flex flex-col md:flex-row gap-8 items-center ${*/}
+      {/*            i % 2 !== 0 ? 'md:flex-row-reverse' : ''*/}
+      {/*          }`}*/}
+      {/*        >*/}
+      {/*          <div className="flex-1">*/}
+      {/*            <div className="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-lg transition-shadow">*/}
+      {/*              <span className="text-xs font-bold uppercase tracking-widest text-[#0B214A]/60 mb-1 block">*/}
+      {/*                {item.year}*/}
+      {/*              </span>*/}
+      {/*              <h3 className="text-lg font-semibold text-[#0B214A] mb-2">{item.title}</h3>*/}
+      {/*              <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>*/}
+      {/*            </div>*/}
+      {/*          </div>*/}
+      {/*          <div className="hidden md:flex w-10 h-10 rounded-full bg-[#0B214A] border-4 border-white shadow-lg z-10 items-center justify-center flex-shrink-0">*/}
+      {/*            <Star className="w-4 h-4 text-white" />*/}
+      {/*          </div>*/}
+      {/*          <div className="flex-1 hidden md:block" />*/}
+      {/*        </div>*/}
+      {/*      ))}*/}
+      {/*    </div>*/}
+      {/*  </div>*/}
+      {/*</section>*/}
 
       {/* Churches Structure */}
       <section className="bg-[#F5F5F5] py-20">
@@ -262,22 +262,22 @@ export default function AboutAME() {
               <p className="text-xs uppercase tracking-widest text-gray-400 mb-3">Our District</p>
               <h2 className="text-4xl mb-5">The 11th Episcopal District</h2>
               <p className="text-gray-200 leading-relaxed mb-5">
-                The 11th Episcopal District of the AME Church encompasses the state of Florida. Led
-                by the Presiding Bishop, the district oversees all AME churches, clergy assignments,
-                and district-wide ministries throughout Florida.
+                  The 11th Episcopal District of the AME Church encompasses the state of Florida and the common wealth of the Bahamas. Led by the Presiding Bishop, the district oversees all AME churches, clergy assignments, and district-wide ministries throughout Florida.
+                  The Florida Conference Lay Organization serves as the official lay body within the 11th District, mobilizing lay members across North Florida for service, fellowship, and spiritual growth.
+
               </p>
-              <p className="text-gray-200 leading-relaxed">
-                The Florida Conference Lay Organization serves as the official lay body within the
-                11th District, mobilizing lay members across North Florida for service, fellowship,
-                and spiritual growth.
-              </p>
+              {/*<p className="text-gray-200 leading-relaxed">*/}
+              {/*  The Florida Conference Lay Organization serves as the official lay body within the*/}
+              {/*  11th District, mobilizing lay members across North Florida for service, fellowship,*/}
+              {/*  and spiritual growth.*/}
+              {/*</p>*/}
             </div>
             <div className="space-y-4">
               {[
                 { label: 'Episcopal District', value: '11th' },
                 { label: 'State Coverage', value: 'Florida' },
-                { label: 'AME Churches in FL', value: '100+' },
-                { label: 'Active Lay Members', value: '500+' },
+                { label: 'AME Churches in Conference', value: '122' },
+                { label: 'Active Lay Members', value: '632' },
               ].map((stat, i) => (
                 <div key={i} className="flex items-center justify-between bg-white/10 rounded-xl px-6 py-4">
                   <span className="text-gray-300 text-sm">{stat.label}</span>
@@ -286,7 +286,27 @@ export default function AboutAME() {
               ))}
             </div>
           </div>
+            <div className="flex flex-col md:flex-row gap-4">
+                <a
+                    href="https://www.ame-church.com/our-church/our-history/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3 bg-primary text-white rounded-lg shadow hover:opacity-90 transition"
+                >
+                    Official AME Church Website
+                </a>
+
+                <a
+                    href="https://www.11thamec.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition"
+                >
+                    11th Episcopal District Website
+                </a>
+            </div>
         </div>
+
       </section>
 
       {/* Navigation to Related Pages */}

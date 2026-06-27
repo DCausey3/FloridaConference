@@ -389,7 +389,7 @@ export default function Resources() {
                             registration before the next election.
                         </p>
                         <a
-                            href="https://bit.ly/4c27Ov2"
+                            href="https://www.leonvotes.gov/Registration/Check-Your-Info"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex-shrink-0 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap"

@@ -36,66 +36,66 @@ export default function Home() {
             </div>
 
             {/* By The Numbers Section - Moved to right after Hero */}
-            <section className="max-w-7xl mx-auto px-6 py-20">
-                <div className="grid md:grid-cols-4 gap-6">
-                    <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">
-                        <p className="text-5xl font-bold text-[#C9A227] mb-2">20+</p>
-                        <p className="text-lg font-semibold text-[#0B214A]">Churches</p>
-                        <p className="text-sm text-gray-600 mt-2">Active congregations</p>
-                    </div>
-                    <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">
-                        <p className="text-5xl font-bold text-[#C9A227] mb-2">4</p>
-                        <p className="text-lg font-semibold text-[#0B214A]">Districts</p>
-                        <p className="text-sm text-gray-600 mt-2">Across North Florida</p>
-                    </div>
-                    <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">
-                        <p className="text-5xl font-bold text-[#C9A227] mb-2">500+</p>
-                        <p className="text-lg font-semibold text-[#0B214A]">Lay Members</p>
-                        <p className="text-sm text-gray-600 mt-2">Serving in ministry</p>
-                    </div>
-                    <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">
-                        <p className="text-5xl font-bold text-[#C9A227] mb-2">11th</p>
-                        <p className="text-lg font-semibold text-[#0B214A]">Episcopal District</p>
-                        <p className="text-sm text-gray-600 mt-2">AME Church</p>
-                    </div>
-                </div>
-            </section>
-            <section className="max-w-7xl mx-auto px-6 py-24">
-                <div className="text-center max-w-4xl mx-auto mb-16">
-                    <h2 className="text-4xl font-serif text-[#0B214A] mb-6">Our Mission</h2>
-                    <p className="text-lg text-gray-700 leading-relaxed">
-                        To create a love and appreciation for the History and Principles of African Methodism, preserve the legacy of Richard Allen, educate and empower the laity, strengthen stewardship, support the total program of the Church, and engage our communities through Christian service and social action.
-                    </p>
-                </div>
+            {/*<section className="max-w-7xl mx-auto px-6 py-20">*/}
+            {/*    <div className="grid md:grid-cols-4 gap-6">*/}
+            {/*        <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">*/}
+            {/*            <p className="text-5xl font-bold text-[#C9A227] mb-2">20+</p>*/}
+            {/*            <p className="text-lg font-semibold text-[#0B214A]">Churches</p>*/}
+            {/*            <p className="text-sm text-gray-600 mt-2">Active congregations</p>*/}
+            {/*        </div>*/}
+            {/*        <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">*/}
+            {/*            <p className="text-5xl font-bold text-[#C9A227] mb-2">4</p>*/}
+            {/*            <p className="text-lg font-semibold text-[#0B214A]">Districts</p>*/}
+            {/*            <p className="text-sm text-gray-600 mt-2">Across North Florida</p>*/}
+            {/*        </div>*/}
+            {/*        <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">*/}
+            {/*            <p className="text-5xl font-bold text-[#C9A227] mb-2">500+</p>*/}
+            {/*            <p className="text-lg font-semibold text-[#0B214A]">Lay Members</p>*/}
+            {/*            <p className="text-sm text-gray-600 mt-2">Serving in ministry</p>*/}
+            {/*        </div>*/}
+            {/*        <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">*/}
+            {/*            <p className="text-5xl font-bold text-[#C9A227] mb-2">11th</p>*/}
+            {/*            <p className="text-lg font-semibold text-[#0B214A]">Episcopal District</p>*/}
+            {/*            <p className="text-sm text-gray-600 mt-2">AME Church</p>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</section>*/}
+            {/*<section className="max-w-7xl mx-auto px-6 py-24">*/}
+            {/*    <div className="text-center max-w-4xl mx-auto mb-16">*/}
+            {/*        <h2 className="text-4xl font-serif text-[#0B214A] mb-6">Our Mission</h2>*/}
+            {/*        <p className="text-lg text-gray-700 leading-relaxed">*/}
+            {/*            To create a love and appreciation for the History and Principles of African Methodism, preserve the legacy of Richard Allen, educate and empower the laity, strengthen stewardship, support the total program of the Church, and engage our communities through Christian service and social action.*/}
+            {/*        </p>*/}
+            {/*    </div>*/}
 
-                <div className="grid md:grid-cols-3 gap-8">
-                    {[
-                        {
-                            title: 'History & Heritage',
-                            description: 'Keep the memory of Richard Allen alive and deepen appreciation for African Methodism and our Methodist heritage.',
-                            color: 'bg-[#0B214A]',
-                        },
-                        {
-                            title: 'Christian Education',
-                            description: 'Study the Discipline, strengthen leadership, and equip lay members for effective ministry and service.',
-                            color: 'bg-[#1E3A8A]',
-                        },
-                        {
-                            title: 'Stewardship & Service',
-                            description: 'Support the Church\'s mission through faithful stewardship, community outreach, and social action.',
-                            color: 'bg-slate-800',
-                        },
-                    ].map((pillar, index) => (
-                        <div
-                            key={index}
-                            className={`${pillar.color} text-white rounded-2xl p-8 hover:scale-105 transition-transform shadow-md`}
-                        >
-                            <h3 className="text-2xl font-bold mb-4">{pillar.title}</h3>
-                            <p className="text-gray-100 leading-relaxed">{pillar.description}</p>
-                        </div>
-                    ))}
-                </div>
-            </section>
+            {/*    <div className="grid md:grid-cols-3 gap-8">*/}
+            {/*        {[*/}
+            {/*            {*/}
+            {/*                title: 'History & Heritage',*/}
+            {/*                description: 'Keep the memory of Richard Allen alive and deepen appreciation for African Methodism and our Methodist heritage.',*/}
+            {/*                color: 'bg-[#0B214A]',*/}
+            {/*            },*/}
+            {/*            {*/}
+            {/*                title: 'Christian Education',*/}
+            {/*                description: 'Study the Discipline, strengthen leadership, and equip lay members for effective ministry and service.',*/}
+            {/*                color: 'bg-[#1E3A8A]',*/}
+            {/*            },*/}
+            {/*            {*/}
+            {/*                title: 'Stewardship & Service',*/}
+            {/*                description: 'Support the Church\'s mission through faithful stewardship, community outreach, and social action.',*/}
+            {/*                color: 'bg-slate-800',*/}
+            {/*            },*/}
+            {/*        ].map((pillar, index) => (*/}
+            {/*            <div*/}
+            {/*                key={index}*/}
+            {/*                className={`${pillar.color} text-white rounded-2xl p-8 hover:scale-105 transition-transform shadow-md`}*/}
+            {/*            >*/}
+            {/*                <h3 className="text-2xl font-bold mb-4">{pillar.title}</h3>*/}
+            {/*                <p className="text-gray-100 leading-relaxed">{pillar.description}</p>*/}
+            {/*            </div>*/}
+            {/*        ))}*/}
+            {/*    </div>*/}
+            {/*</section>*/}
 
             {/* Officer Spotlight Section */}
             <section className="bg-[#F5F5F5] py-24">
@@ -222,29 +222,29 @@ export default function Home() {
                 </div>
             </section>
             {/* Upcoming Events Preview */}
-            <section className="bg-[#F5F5F5] py-24">
-                <div className="max-w-7xl mx-auto px-6">
-                    <div className="text-center">
-                        <h2 className="text-4xl font-serif text-[#0B214A] mb-3">Upcoming Events</h2>
-                        <p className="text-gray-600 text-lg mb-8">Additional event details coming soon</p>
-                        <div className="bg-white rounded-2xl p-12 border border-gray-200 shadow-md">
-                            <Calendar className="w-16 h-16 text-[#C9A227] mx-auto mb-4 opacity-50" />
-                            <p className="text-gray-600 text-lg mb-6">
-                                We're planning exciting conferences, workshops, and community events throughout 2026.
-                            </p>
-                            <p className="text-gray-500 text-sm mb-8">
-                                Check back soon for dates and registration information, or contact us to join our mailing list.
-                            </p>
-                            <Link
-                                href="/events"
-                                className="inline-flex items-center gap-2 bg-[#0B214A] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#1a3a6b] transition-colors"
-                            >
-                                View Events Page <ChevronRight className="w-4 h-4" />
-                            </Link>
+                  ``  <section className="bg-[#F5F5F5] py-24">
+                        <div className="max-w-7xl mx-auto px-6">
+                            <div className="text-center">
+                                <h2 className="text-4xl font-serif text-[#0B214A] mb-3">Upcoming Events</h2>
+                                <p className="text-gray-600 text-lg mb-8">Additional event details coming soon</p>
+                                <div className="bg-white rounded-2xl p-12 border border-gray-200 shadow-md">
+                                    <Calendar className="w-16 h-16 text-[#C9A227] mx-auto mb-4 opacity-50" />
+                                    <p className="text-gray-600 text-lg mb-6">
+                                        We're planning exciting conferences, workshops, and community events throughout 2026.
+                                    </p>
+                                    <p className="text-gray-500 text-sm mb-8">
+                                        Check back soon for dates and registration information, or contact us to join our mailing list.
+                                    </p>
+                                    <Link
+                                        href="/events"
+                                        className="inline-flex items-center gap-2 bg-[#0B214A] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#1a3a6b] transition-colors"
+                                    >
+                                        View Events Page <ChevronRight className="w-4 h-4" />
+                                    </Link>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </section>
+                    </section>``
 
             {/* Regional Presence - Our Churches */}
             <PanhandleMap />
