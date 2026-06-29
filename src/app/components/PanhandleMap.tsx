@@ -44,15 +44,13 @@ const COUNTY_BASE: Record<string, { name: string; seat: string; inConference: bo
     '12079': { name: 'Madison',    seat: 'Madison',          inConference: true  },
 };
 
-// Derived FIPS sets — single source of truth from COUNTY_BASE
-const PANHANDLE_FIPS = new Set(Object.keys(COUNTY_BASE));
-const CONFERENCE_FIPS = new Set(
+const PANHANDLE_FIPS   = new Set(Object.keys(COUNTY_BASE));
+const CONFERENCE_FIPS  = new Set(
     Object.entries(COUNTY_BASE)
         .filter(([, base]) => base.inConference)
         .map(([fips]) => fips)
 );
 
-// City → FIPS lookup
 const CITY_TO_FIPS: Record<string, string | null> = {
     'Pensacola': '12033', 'Warrington': '12033', 'Cantonment': '12033',
     'Milton': '12113',
@@ -70,8 +68,7 @@ const CITY_TO_FIPS: Record<string, string | null> = {
     'Madison': '12079', 'Greenville': '12079', 'Lamont': '12079',
     'Apalachicola': null, 'Carrabelle': null, 'Port St. Joe': null,
     'Blountstown': null, 'Wewahitchka': null, 'Bristol': null,
-    'Mt. Pleasant': null, 'Chattahoochee': null,
-    'Perry': null,
+    'Mt. Pleasant': null, 'Chattahoochee': null, 'Perry': null,
     'Springfield': null, 'Lynn Haven': null, 'Panama City': null,
 };
 
@@ -88,35 +85,19 @@ const META: Record<string, CountyMeta> = Object.fromEntries(
     })
 );
 
-const CONF_COUNTIES = Object.entries(META).filter(([, m]) => m.inConference);
-const TOTAL_CHURCHES = churches.length;
-const TOTAL_DISTRICTS = new Set(churches.map(c => c.district)).size;
+const CONF_COUNTIES    = Object.entries(META).filter(([, m]) => m.inConference);
+const TOTAL_CHURCHES   = churches.length;
+const TOTAL_DISTRICTS  = new Set(churches.map(c => c.district)).size;
 
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function PanhandleMap() {
-    const svgRef    = useRef<SVGSVGElement>(null);
-    const panelRef  = useRef<HTMLDivElement>(null);
+    const svgRef  = useRef<SVGSVGElement>(null);
     const [hovered,  setHovered]  = useState<string | null>(null);
     const [selected, setSelected] = useState<string | null>(null);
     const [ready,    setReady]    = useState(false);
 
     const activeFips = hovered ?? selected;
     const activeMeta = activeFips ? META[activeFips] : null;
-
-    // Churches that belong to the selected county
-    const selectedChurches = selected
-        ? churches.filter((c) => CITY_TO_FIPS[c.city] === selected)
-        : [];
-    const selectedMeta = selected ? META[selected] : null;
-
-    // Scroll panel into view when a county is selected
-    useEffect(() => {
-        if (selected && panelRef.current) {
-            setTimeout(() => {
-                panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }, 50);
-        }
-    }, [selected]);
 
     // ── Draw map ──────────────────────────────────────────────────────────────
     useEffect(() => {
@@ -127,10 +108,10 @@ export default function PanhandleMap() {
         d3.json<any>('https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json')
             .then((us) => {
                 const allFeatures = (topojson.feature(us, us.objects.counties) as any).features as any[];
-                const panhandle = allFeatures.filter((f: any) =>
+                const panhandle   = allFeatures.filter((f: any) =>
                     PANHANDLE_FIPS.has(f.id.toString().padStart(5, '0'))
                 );
-                const projection = d3.geoMercator().fitExtent(
+                const projection  = d3.geoMercator().fitExtent(
                     [[16, 16], [W - 16, H - 16]],
                     { type: 'FeatureCollection', features: panhandle } as any
                 );
@@ -152,7 +133,6 @@ export default function PanhandleMap() {
                     .enter()
                     .append('path')
                     .attr('d', path as any)
-                    .attr('id', (d: any) => `county-${d.id.toString().padStart(5, '0')}`)
                     .attr('fill', (d: any) => {
                         const fips = d.id.toString().padStart(5, '0');
                         return CONFERENCE_FIPS.has(fips) ? C.inactive : C.adjacent;
@@ -176,22 +156,17 @@ export default function PanhandleMap() {
                     })
                     .on('mouseleave', function (_event: any, d: any) {
                         setHovered(null);
+                        const fips = (d as any).id.toString().padStart(5, '0');
                         d3.select(this)
-                            .attr('fill', (dd: any) => {
-                                const f = dd.id.toString().padStart(5, '0');
-                                if (!CONFERENCE_FIPS.has(f)) return C.adjacent;
-                                return f === selected ? C.active : C.inactive;
-                            })
-                            .attr('stroke-width', (dd: any) =>
-                                dd.id.toString().padStart(5, '0') === selected ? 1.8 : 0.8
+                            .attr('fill', CONFERENCE_FIPS.has(fips)
+                                ? (fips === selected ? C.active : C.inactive)
+                                : C.adjacent
                             )
-                            .attr('stroke-opacity', (dd: any) =>
-                                dd.id.toString().padStart(5, '0') === selected ? 0.8 : 0.35
-                            )
-                            .style('filter', (dd: any) =>
-                                dd.id.toString().padStart(5, '0') === selected
-                                    ? 'drop-shadow(0 0 6px rgba(255,255,255,0.55))'
-                                    : 'none'
+                            .attr('stroke-width', fips === selected ? 1.8 : 0.8)
+                            .attr('stroke-opacity', fips === selected ? 0.8 : 0.35)
+                            .style('filter', fips === selected
+                                ? 'drop-shadow(0 0 6px rgba(255,255,255,0.55))'
+                                : 'none'
                             );
                     })
                     .on('click', function (_event: any, d: any) {
@@ -267,7 +242,7 @@ export default function PanhandleMap() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    // Sync selected highlight when state changes via county grid
+    // Sync selected highlight when state changes
     useEffect(() => {
         const svg = d3.select(svgRef.current);
         svg.selectAll<SVGPathElement, any>('.counties path')
@@ -355,11 +330,6 @@ export default function PanhandleMap() {
                                         <span style={{ color: C.cream, fontFamily: CALIBRI, fontSize: '12px', opacity: 0.65 }}>
                                             County seat: {activeMeta.seat}
                                         </span>
-                                        {!selected && (
-                                            <span style={{ color: C.cream, fontFamily: CALIBRI, fontSize: '11px', opacity: 0.5, fontStyle: 'italic' }}>
-                                                — click to see churches
-                                            </span>
-                                        )}
                                     </>
                                 )}
                             </>
@@ -369,126 +339,6 @@ export default function PanhandleMap() {
                             </p>
                         )}
                     </div>
-                </div>
-
-                {/* ── County Church Panel ───────────────────────────────────────────── */}
-                <div
-                    ref={panelRef}
-                    style={{
-                        maxHeight: selected ? '600px' : '0px',
-                        overflow: 'hidden',
-                        transition: 'max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                        marginTop: selected ? '16px' : '0',
-                    }}
-                >
-                    {selectedMeta && (
-                        <div style={{
-                            backgroundColor: 'rgba(14, 42, 85, 0.85)',
-                            border: '1px solid rgba(255,255,255,0.2)',
-                            borderRadius: '14px',
-                            padding: '24px',
-                            backdropFilter: 'blur(8px)',
-                        }}>
-                            {/* Panel header */}
-                            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '18px', flexWrap: 'wrap', gap: '12px' }}>
-                                <div>
-                                    <h3 style={{ color: C.cream, fontFamily: GEORGIA, fontSize: '18px', fontWeight: 'bold', marginBottom: '4px' }}>
-                                        {selectedMeta.name} County Churches
-                                    </h3>
-                                    <p style={{ color: C.cream, fontFamily: CALIBRI, fontSize: '12px', opacity: 0.55 }}>
-                                        {selectedMeta.district} · {selectedChurches.length} {selectedChurches.length === 1 ? 'congregation' : 'congregations'}
-                                    </p>
-                                </div>
-                                <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
-                                    <Link
-                                        href={`/churches?district=${encodeURIComponent(selectedMeta.district)}`}
-                                        style={{
-                                            backgroundColor: C.active,
-                                            color: C.dark,
-                                            padding: '8px 18px',
-                                            borderRadius: '9999px',
-                                            fontFamily: CALIBRI,
-                                            fontWeight: '600',
-                                            fontSize: '12px',
-                                            textDecoration: 'none',
-                                            display: 'inline-flex',
-                                            alignItems: 'center',
-                                            gap: '5px',
-                                            whiteSpace: 'nowrap',
-                                        }}
-                                    >
-                                        View Full Directory →
-                                    </Link>
-                                    <button
-                                        onClick={() => setSelected(null)}
-                                        aria-label="Close panel"
-                                        style={{
-                                            background: 'rgba(255,255,255,0.1)',
-                                            border: '1px solid rgba(255,255,255,0.2)',
-                                            borderRadius: '9999px',
-                                            color: C.cream,
-                                            fontFamily: CALIBRI,
-                                            fontSize: '12px',
-                                            padding: '8px 14px',
-                                            cursor: 'pointer',
-                                            whiteSpace: 'nowrap',
-                                        }}
-                                    >
-                                        ✕ Close
-                                    </button>
-                                </div>
-                            </div>
-
-                            {/* Church list */}
-                            {selectedChurches.length > 0 ? (
-                                <div style={{
-                                    display: 'grid',
-                                    gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-                                    gap: '10px',
-                                }}>
-                                    {selectedChurches.map((church) => (
-                                        <Link
-                                            key={church.id}
-                                            href={`/churches/${church.slug}`}
-                                            style={{
-                                                display: 'block',
-                                                backgroundColor: 'rgba(255,255,255,0.06)',
-                                                border: '1px solid rgba(255,255,255,0.12)',
-                                                borderRadius: '10px',
-                                                padding: '12px 14px',
-                                                textDecoration: 'none',
-                                                transition: 'background 0.15s ease, border-color 0.15s ease',
-                                            }}
-                                            onMouseEnter={(e) => {
-                                                e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.12)';
-                                                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)';
-                                            }}
-                                            onMouseLeave={(e) => {
-                                                e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.06)';
-                                                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
-                                            }}
-                                        >
-                                            <p style={{ color: C.cream, fontFamily: CALIBRI, fontSize: '13px', fontWeight: '600', marginBottom: '3px', lineHeight: '1.3' }}>
-                                                {church.name}
-                                            </p>
-                                            <p style={{ color: C.cream, fontFamily: CALIBRI, fontSize: '11px', opacity: 0.5, marginBottom: church.phone ? '4px' : '0' }}>
-                                                {church.city}, FL
-                                            </p>
-                                            {church.phone && (
-                                                <p style={{ color: C.cream, fontFamily: CALIBRI, fontSize: '11px', opacity: 0.45 }}>
-                                                    {church.phone}
-                                                </p>
-                                            )}
-                                        </Link>
-                                    ))}
-                                </div>
-                            ) : (
-                                <p style={{ color: C.cream, fontFamily: CALIBRI, fontSize: '13px', opacity: 0.5, textAlign: 'center', padding: '16px 0' }}>
-                                    No church records found for this county.
-                                </p>
-                            )}
-                        </div>
-                    )}
                 </div>
 
                 {/* Legend */}
@@ -508,43 +358,8 @@ export default function PanhandleMap() {
                 {/* Divider */}
                 <div style={{ height: '1px', backgroundColor: C.active, opacity: 0.35, margin: '28px 0' }} />
 
-                {/* County grid */}
-                <h3 className="text-center mb-5" style={{ color: C.cream, fontFamily: GEORGIA, fontSize: '16px', fontWeight: 'bold', letterSpacing: '0.4px' }}>
-                    Counties We Serve
-                </h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-                    {CONF_COUNTIES.map(([fips, meta]) => {
-                        const lit = selected === fips || hovered === fips;
-                        return (
-                            <button
-                                key={fips}
-                                onClick={() => setSelected((prev) => (prev === fips ? null : fips))}
-                                onMouseEnter={() => setHovered(fips)}
-                                onMouseLeave={() => setHovered(null)}
-                                style={{
-                                    backgroundColor: lit ? C.active : 'rgba(30,58,95,0.35)',
-                                    border: `1px solid ${lit ? C.active : 'rgba(255,255,255,0.25)'}`,
-                                    borderRadius: '10px',
-                                    padding: '12px 10px',
-                                    cursor: 'pointer',
-                                    transition: 'all 0.18s ease',
-                                    textAlign: 'center',
-                                    outline: 'none',
-                                }}
-                            >
-                                <p style={{ color: lit ? C.dark : C.cream, fontFamily: CALIBRI, fontSize: '13px', fontWeight: '600', marginBottom: '3px' }}>
-                                    {meta.name}
-                                </p>
-                                <p style={{ color: lit ? C.dark : 'rgba(255,255,255,0.7)', fontFamily: CALIBRI, fontSize: '11px' }}>
-                                    {meta.churches} {meta.churches === 1 ? 'church' : 'churches'}
-                                </p>
-                            </button>
-                        );
-                    })}
-                </div>
-
                 {/* Stats */}
-                <div className="flex flex-wrap justify-center gap-8 mt-8" style={{ borderTop: '1px solid rgba(255,255,255,0.2)', paddingTop: '24px' }}>
+                <div className="flex flex-wrap justify-center gap-8" style={{ paddingBottom: '8px' }}>
                     {[
                         { value: `${CONF_COUNTIES.length}`, label: 'Counties Served' },
                         { value: `${TOTAL_CHURCHES}`,       label: 'AME Churches'    },

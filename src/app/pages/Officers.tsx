@@ -28,6 +28,7 @@ const officers: Officer[] = [
         phone: '(555) 000-1111',
         bio: 'Serves as Chaplain at the Connectional level of the African Methodist Episcopal Church Lay Organization.',
         category: 'Connectional',
+        image:'/leadership/CharlieNichols.png'
     },
     // 11th Episcopal District Leadership
     {
@@ -58,6 +59,7 @@ const officers: Officer[] = [
         phone: '(555) 234-5678',
         bio: '1st Vice President of the Florida Conference Lay Organization.',
         category: 'Conference',
+        image:'/leadership/Chill.png'
     },
     {
         id: 5,
@@ -67,6 +69,7 @@ const officers: Officer[] = [
         phone: '(555) 345-6789',
         bio: '2nd Vice President and Chair of Legislation.',
         category: 'Conference',
+        image:'/leadership/YolandaFP.png'
     },
     {
         id: 6,
@@ -76,6 +79,37 @@ const officers: Officer[] = [
         phone: '(555) 456-7890',
         bio: '3rd Vice President and Chair of Benevolence.',
         category: 'Conference',
+        image:'/leadership/JenLaw.png'
+    },
+    {
+        id: 10,
+        name: ' Annie G.McCelvy',
+        title: 'Recording Secretary',
+        email: 'dola@floridaconferencelay.org',
+        phone: '(555) 890-1234',
+        bio: 'Directs lay activities and member of the Scholarship/Awards committee.',
+        category: 'Conference',
+        image:'/leadership/AnnieG.png'
+    },
+    {
+        id: 11,
+        name: 'Vera Gibbs',
+        title: 'Assistant Recording Secretary ',
+        email: 'dola@floridaconferencelay.org',
+        phone: '(555) 890-1234',
+        bio: 'Directs lay activities and member of the Scholarship/Awards committee.',
+        category: 'Conference',
+        image:'/leadership/VeraG.png'
+    },
+    {
+        id: 13,
+        name: ' Ethel Wooten',
+        title: 'Corresponding Secretary ',
+        email: 'dola@floridaconferencelay.org',
+        phone: '(555) 890-1234',
+        bio: 'Directs lay activities and member of the Scholarship/Awards committee.',
+        category: 'Conference',
+        image:'/leadership/EthelW.png'
     },
     {
         id: 7,
@@ -85,6 +119,7 @@ const officers: Officer[] = [
         phone: '(555) 678-9012',
         bio: 'Treasurer for the Florida Conference Lay Organization.',
         category: 'Conference',
+        image:'/leadership/LaTashaJones.png'
     },
     {
         id: 8,
@@ -94,7 +129,39 @@ const officers: Officer[] = [
         phone: '(555) 789-0123',
         bio: 'Financial Secretary and member of the Stewardship & Finance committee.',
         category: 'Conference',
+        image:'/leadership/MarrieMcQueen.png'
     },
+    {
+        id: 14,
+        name: 'Dorothy Barbara Patterson',
+        title: 'Chaplain  ',
+        email: 'dola@floridaconferencelay.org',
+        phone: '(555) 890-1234',
+        bio: 'Directs lay activities and member of the Scholarship/Awards committee.',
+        category: 'Conference',
+        image:'/leadership/DorothyB.png'
+    },
+    {
+        id: 15,
+        name: 'Cassandra Jenkins',
+        title: 'Parliamentarian  ',
+        email: 'dola@floridaconferencelay.org',
+        phone: '(555) 890-1234',
+        bio: 'Directs lay activities and member of the Scholarship/Awards committee.',
+        category: 'Conference',
+        image:'/leadership/CassandraJ.png'
+    },
+    {
+        id: 16,
+        name: 'Sharon Russell',
+        title: 'Historiographer   ',
+        email: 'dola@floridaconferencelay.org',
+        phone: '(555) 890-1234',
+        bio: 'Directs lay activities and member of the Scholarship/Awards committee.',
+        category: 'Conference',
+        image:'/leadership/SharonRuss.png'
+    },
+
     {
         id: 9,
         name: 'Sister Rebecca Pittman',
@@ -103,14 +170,15 @@ const officers: Officer[] = [
         phone: '(555) 890-1234',
         bio: 'Directs lay activities and member of the Scholarship/Awards committee.',
         category: 'Conference',
-    },
+        image:'/leadership/RebeccaP.png'
+    }
 ];
 
 const districtPresidents = [
-    { name: 'Sister Patricia McCallister', district: 'Marianna' },
-    { name: 'Brother Henry L. Love',       district: 'Quincy-Monticello' },
-    { name: 'Sister Mary B. Silva',        district: 'Tallahassee' },
-    { name: 'Brother Charlie Nichols',     district: 'Pensacola-Panama City' },
+    { name: 'Sister Patricia McCallister', district: 'Marianna' ,image:'/leadership/PatriciaMcCall.png'},
+    { name: 'Brother Henry L. Love',       district: 'Quincy-Monticello',image:'/leadership/HenryLamar.png' },
+    { name: 'Sister Mary B. Silva',        district: 'Tallahassee',image:'/leadership/MarySilva.png' },
+    { name: 'Brother Charlie Nichols',     district: 'Pensacola-Panama City',image:'/leadership/CharlieNichols.png' },
 ];
 
 const committees: Committee[] = [
@@ -243,22 +311,31 @@ export default function OfficersAndCommittees() {
             {/* ── Conference President Featured Card ── */}
             <section className="max-w-7xl mx-auto px-6 -mt-12 relative z-10">
                 <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border-t-4 border-[#C9A227] mb-10">
-                    <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#C9A227] via-[#E4C86D] to-[#C9A227]" />
-                    <div className="grid lg:grid-cols-2 gap-10 items-center p-10">
-                        {/* Avatar — large */}
-                        <div className="flex items-center justify-center rounded-2xl h-[300px] lg:h-[400px] bg-gradient-to-b from-[#0B214A]/10 to-transparent">
+                    <div className="flex flex-col items-center text-center px-6 pt-2 pb-4 gap-4">
+
+                        {/* Photo — constrained and centered */}
+                        <div className="flex items-end justify-center w-24" style={{ minHeight: '200px' }}>
                             <img
                                 src={president.image}
                                 alt={president.name}
-                                className="h-full w-auto object-contain drop-shadow-lg"
+                                className="w-auto object-contain object-bottom"
+                                style={{
+                                    maxHeight: '220px',
+                                    maxWidth: '260px',
+                                    filter: 'drop-shadow(0 12px 24px rgba(11,33,74,0.2)) contrast(0.95) brightness(0.92)',
+                                }}
                             />
                         </div>
 
-                        <div>
-                            <span className="inline-flex items-center gap-2 bg-[#FFF8E6] text-[#8A6A00] px-4 py-2 rounded-full text-sm font-semibold">
-                                <Award className="w-4 h-4" />
-                                Conference President
-                            </span>
+                        {/* Gold divider */}
+                        <div className="h-1 w-24 bg-gradient-to-r from-transparent via-[#C9A227] to-transparent" />
+
+                        {/* Text — centered */}
+                        <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 bg-[#FFF8E6] text-[#8A6A00] px-4 py-2 rounded-full text-sm font-semibold">
+                <Award className="w-4 h-4" />
+                Conference President
+            </span>
                             <h2 className="mt-5 text-4xl font-bold text-[#0B214A]">{president.name}</h2>
                             <p className="mt-3 text-xl text-gray-600 font-medium">President</p>
                             <p className="text-gray-600">Florida Conference Lay Organization</p>
@@ -269,6 +346,7 @@ export default function OfficersAndCommittees() {
                                 while advancing the mission of Christian service, stewardship, and lay engagement.
                             </p>
                         </div>
+
                     </div>
                 </div>
 
@@ -328,25 +406,34 @@ export default function OfficersAndCommittees() {
                         const headerBg = `hsl(${hue}, 38%, 22%)`;
 
                         return (
-                            <div
-                                key={officer.id}
-                                className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all"
-                            >
-                                {/* Colored header with centered avatar */}
+                            <div key={officer.id} className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all">
                                 <div
-                                    className="flex items-center justify-center py-10"
-                                    style={{ backgroundColor: headerBg }}
+                                    className="relative w-full flex items-end justify-center pt-8 px-6"
+                                    style={{ minHeight: '220px' }}
                                 >
-                                    <Avatar name={officer.name} size="lg" />
+                                    {officer.image ? (
+                                        <img
+                                            src={officer.image}
+                                            alt={officer.name}
+                                            loading="lazy"
+                                            className="max-h-52 w-auto object-contain object-bottom drop-shadow-md"
+                                            style={{ filter: 'drop-shadow(0 8px 16px rgba(11,33,74,0.15))' }}
+                                        />
+                                    ) : (
+                                        <div className="pb-6">
+                                            <Avatar name={officer.name} size="lg" />
+                                        </div>
+                                    )}
                                 </div>
 
+                                {/* Gold divider line — visually separates photo from text */}
+                                <div className="h-1 bg-gradient-to-r from-transparent via-[#C9A227] to-transparent mx-6" />
+
                                 <div className="p-6">
-                                    <span className="text-xs uppercase tracking-widest text-[#C9A227] font-bold">
-                                        Executive Officer
-                                    </span>
-                                    <h3 className="text-xl font-bold text-[#0B214A] mt-2 mb-1">
-                                        {officer.name}
-                                    </h3>
+        <span className="text-xs uppercase tracking-widest text-[#C9A227] font-bold">
+            Executive Officer
+        </span>
+                                    <h3 className="text-xl font-bold text-[#0B214A] mt-2 mb-1">{officer.name}</h3>
                                     <p className="text-gray-600 font-medium">{officer.title}</p>
                                 </div>
                             </div>
@@ -356,25 +443,44 @@ export default function OfficersAndCommittees() {
             </section>
 
             {/* ── District Presidents ── */}
+            {/* ── District Presidents ── */}
             <section className="max-w-7xl mx-auto px-6 py-16">
                 <h2 className="text-3xl font-bold text-[#0B214A] mb-10">District Lay Presidents</h2>
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {districtPresidents.map((dp) => (
-                        <div
-                            key={dp.district}
-                            className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4"
-                        >
-                            <Avatar name={dp.name} size="sm" />
-                            <div>
-                                <p className="text-xs uppercase tracking-wider text-[#C9A227] font-semibold">
-                                    {dp.district} District
-                                </p>
-                                <h3 className="mt-1 text-base font-bold text-[#0B214A] leading-tight">
-                                    {dp.name}
-                                </h3>
+                    {districtPresidents.map((dp) => {
+                        const hue = nameToHue(dp.name);
+                        const dpHeaderBg = `hsl(${hue}, 38%, 22%)`;
+
+                        return (
+                            <div
+                                key={dp.district}
+                                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100"
+                            >
+                                <div className="flex items-end justify-center pt-6 px-4" style={{ minHeight: '160px' }}>
+                                    {dp.image ? (
+                                        <img
+                                            src={dp.image}
+                                            alt={dp.name}
+                                            loading="lazy"
+                                            className="max-h-36 w-auto object-contain object-bottom"
+                                            style={{ filter: 'drop-shadow(0 6px 12px rgba(11,33,74,0.12))' }}
+                                        />
+                                    ) : (
+                                        <div className="pb-4">
+                                            <Avatar name={dp.name} size="md" />
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="h-px bg-[#C9A227]/30 mx-4" />
+                                <div className="p-4">
+                                    <p className="text-xs uppercase tracking-wider text-[#C9A227] font-semibold">
+                                        {dp.district} District
+                                    </p>
+                                    <h3 className="mt-1 text-base font-bold text-[#0B214A] leading-tight">{dp.name}</h3>
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </section>
 
