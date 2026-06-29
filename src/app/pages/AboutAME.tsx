@@ -286,25 +286,25 @@ export default function AboutAME() {
               ))}
             </div>
           </div>
-            <div className="flex flex-col md:flex-row gap-4">
-                <a
-                    href="https://www.ame-church.com/our-church/our-history/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3 bg-primary text-white rounded-lg shadow hover:opacity-90 transition"
-                >
-                    Official AME Church Website
-                </a>
+            <div className="flex flex-col md:flex-row gap-4 mt-10">
 
-                <a
-                    href="https://www.11thamec.org/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition"
+               <a href="https://www.ame-church.com/our-church/our-history/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 bg-[#C9A227] text-[#0B214A] font-semibold rounded-lg hover:opacity-90 transition text-center"
                 >
-                    11th Episcopal District Website
-                </a>
-            </div>
+                Official AME Church Website
+            </a>
+
+
+           <a href="https://www.11thamec.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#0B214A] transition text-center"
+            >
+            11th Episcopal District Website
+        </a>
+    </div>
         </div>
 
       </section>

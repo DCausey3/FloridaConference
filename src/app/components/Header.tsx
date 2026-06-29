@@ -43,6 +43,7 @@ export default function Header() {
     { path: '/about/lay-mission', label: 'About the Lay Mission', icon: Users },
     { path: '/churches', label: 'Churches Directory', icon: BookOpen },
     { path: '/constitution', label: 'Florida Conference Constitution', icon: FileText },
+      {path: '/officers', label: 'Conference Officers', icon: Users},
   ];
 
   const mainLinks = [
