@@ -37,7 +37,7 @@ const history = [
     year: 'Today',
     title: 'Global Witness',
     description:
-      'With over 2.5 million members in 39 districts across the globe, the AME Churches continues its mission of liberation and justice.',
+      'With over 2.5 million members in 20 districts across the globe, the AME Churches continues its mission of liberation and justice.',
   },
 ];
 
@@ -130,7 +130,7 @@ export default function AboutAME() {
                 testament to faith, resilience, and the ongoing pursuit of justice and equality.
               </p>
               <p>
-                With over 2.5 million members worldwide across 39 Episcopal Districts, the AME
+                With over 2.5 million members worldwide across 20 Episcopal Districts, the AME
                 Church continues its mission to minister to the spiritual, intellectual, physical,
                 emotional, and environmental needs of all people.
               </p>
@@ -154,7 +154,7 @@ export default function AboutAME() {
             <div className="bg-[#0B214A] rounded-2xl p-7 text-white">
               <p className="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-2">Membership</p>
               <p className="text-4xl font-bold mb-1">2.5M+</p>
-              <p className="text-gray-300">Members in 39 Episcopal Districts worldwide</p>
+              <p className="text-gray-300">Members in 20 Episcopal Districts worldwide</p>
             </div>
           </div>
         </div>

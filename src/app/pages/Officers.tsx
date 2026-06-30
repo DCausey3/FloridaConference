@@ -321,8 +321,6 @@ const committeePurpose: Record<string, string> = {
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function OfficersAndCommittees() {
     const president = officers.find((o) => o.name === 'Brother Donald L. Russell')!;
-    const eedlo     = officers.find((o) => o.name === 'Brother John W. Love')!;
-    const chaplain  = officers.find((o) => o.name === 'Brother Charlie Nichols')!;
 
     // All conference officers except EEDLO and Connectional, president first
     const conferenceOfficers = [
@@ -350,49 +348,6 @@ export default function OfficersAndCommittees() {
                 </div>
             </section>
 
-            {/* ── EEDLO + Connectional ── */}
-            <section className="max-w-7xl mx-auto px-6 -mt-10 relative z-10 mb-16">
-                <div className="grid md:grid-cols-2 gap-6">
-                    <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
-                        <span className="inline-flex items-center gap-2 bg-blue-50 text-[#0B214A] px-3 py-2 rounded-full text-sm font-semibold mb-6">
-                            <ShieldCheck className="w-4 h-4" />
-                            Eleventh Episcopal District
-                        </span>
-                        <div className="flex items-center gap-5">
-                            <Avatar name={eedlo.name} size="md" />
-                            <div>
-                                <h3 className="text-xl font-bold text-[#0B214A]">{eedlo.name}</h3>
-                                <p className="text-gray-600 font-medium">Eleventh Episcopal District President</p>
-                                <p className="text-sm text-gray-500 mt-1">2025–2027 Administration</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
-                        <span className="inline-flex items-center gap-2 bg-purple-50 text-purple-800 px-3 py-2 rounded-full text-sm font-semibold mb-6">
-                            <Award className="w-4 h-4" />
-                            Connectional Leadership
-                        </span>
-                        <div className="flex items-center gap-5">
-                            {chaplain.image ? (
-                                <img
-                                    src={chaplain.image}
-                                    alt={chaplain.name}
-                                    className="w-20 h-20 rounded-full object-cover object-top flex-shrink-0"
-                                    style={{ filter: 'drop-shadow(0 4px 8px rgba(11,33,74,0.15))' }}
-                                />
-                            ) : (
-                                <Avatar name={chaplain.name} size="md" />
-                            )}
-                            <div>
-                                <h3 className="text-xl font-bold text-[#0B214A]">{chaplain.name}</h3>
-                                <p className="text-gray-600 font-medium">Connectional Lay Chaplain</p>
-                                <p className="text-sm text-gray-500 mt-1">2025–2027 Administration</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
             {/* ── Executive Officers Grid ── */}
             <section className="max-w-7xl mx-auto px-6 py-4">

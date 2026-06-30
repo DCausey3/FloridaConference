@@ -154,6 +154,33 @@ const resourceCategories: ResourceCategory[] = [
                     'Stay informed on local government decisions, public hearings, and ways to participate in county governance.',
                 url: 'https://myescambia.com',
                 tags: ['Local Government', 'Escambia'],
+            }, {
+                title: 'Leon County Board of County Commissioners',
+                description:
+                    'Stay informed on local government decisions, public hearings, and ways to participate in Leon County governance.',
+                url: 'https://www.leoncountyfl.gov/Commissioners',
+                tags: ['Local Government', 'Leon'],
+            },
+            {
+                title: 'Jackson County Board of County Commissioners',
+                description:
+                    'Access local government information, public meeting agendas, and civic participation opportunities in Jackson County.',
+                url: 'https://www.jacksoncountyfl.net',
+                tags: ['Local Government', 'Jackson'],
+            },
+            {
+                title: 'Bay County Board of County Commissioners',
+                description:
+                    'Find public hearings, county services, and ways to engage with local government in Bay County.',
+                url: 'https://www.baycountyfl.gov',
+                tags: ['Local Government', 'Bay'],
+            },
+            {
+                title: 'Walton County Board of County Commissioners',
+                description:
+                    'Stay connected to local governance, public meetings, and community participation resources in Walton County.',
+                url: 'https://www.co.walton.fl.us',
+                tags: ['Local Government', 'Walton'],
             },
             {
                 title: 'Florida Legislature – Contact Your Representative',
@@ -259,13 +286,6 @@ const resourceCategories: ResourceCategory[] = [
         subtitle: 'Financial awards and grants for students of all ages',
         color: 'bg-orange-50 border-orange-200 text-orange-800',
         resources: [
-            {
-                title: 'Florida Conference Lay Scholarship',
-                description:
-                    'Annual scholarship award from the Florida Conference Lay Organization for students from AME congregations in North Florida.',
-                url: '/documentation',
-                tags: ['Local', 'AME', 'Annual'],
-            },
             {
                 title: 'Fastweb – Scholarship Search',
                 description:

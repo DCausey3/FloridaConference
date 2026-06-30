@@ -172,8 +172,7 @@ export default function Donate() {
               </span>
                             <h3 className="text-xl font-bold mb-3">Online Registration Platform</h3>
                             <p className="text-gray-300 text-sm leading-relaxed">
-                                We are working to launch a dedicated online platform for event registration and
-                                dues payments. Check back for updates — or follow our announcements to be the
+                                We are working to launch a dedicated online platform for event registration. Check back for updates — or follow our announcements to be the
                                 first to know when it launches.
                             </p>
                         </div>
@@ -187,16 +186,22 @@ export default function Donate() {
                             </div>
                             <h3 className="text-xl font-bold text-[#0B214A] mb-3">Prefer to Mail a Check?</h3>
                             <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                                If you'd prefer to give by check, please contact our treasurer for the current
-                                mailing address. Make checks payable to{' '}
+                                If you'd prefer to give by check, make checks payable to{' '}
                                 <span className="font-semibold text-[#0B214A]">
-                  Florida Conference Lay Organization
-                </span>.
+                Florida Conference Lay Organization
+            </span>{' '}
+                                and mail to the address below.
                             </p>
+                            <div className="bg-[#0B214A]/5 rounded-xl px-5 py-4 mb-4">
+                                <p className="text-sm font-semibold text-[#0B214A]">Florida Conference Lay Organization</p>
+                                <p className="text-sm text-gray-700">PO Box 16532</p>
+                                <p className="text-sm text-gray-700">Tallahassee, FL 32317</p>
+                            </div>
                             <p className="text-sm text-gray-500">
                                 Include your name and donation purpose on the memo line.
                             </p>
                         </div>
+
                     </div>
 
                 </div>
