@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Events from '../pages/Events';
+import Events from '../components/Events';
 
 export const metadata: Metadata = {
   title: 'Events & Conference | Florida Conference Lay Organization',
