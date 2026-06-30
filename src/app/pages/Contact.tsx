@@ -148,7 +148,8 @@ export default function Contact() {
 
             {/* Main Content */}
             <section className="max-w-7xl mx-auto px-6 py-16">
-                <div className="grid lg:grid-cols-3 gap-12">
+                {/*<div className="grid lg:grid-cols-3 gap-12">*/}
+                <div className="max-w-2xl mx-auto">
 
                     {/* Left Column */}
                     <div className="lg:col-span-1 space-y-10">
@@ -255,132 +256,132 @@ export default function Contact() {
                     </div>
 
                     {/* Right Column – Contact Form */}
-                    <div className="lg:col-span-2">
-                        <div>
-                            <h2 className="text-2xl font-semibold text-[#0B214A] mb-2">Send a Message</h2>
-                            <p className="text-gray-500 text-sm mb-8">
-                                Fill out the form below and click <strong>Send Message</strong> — your mail app will
-                                open with everything pre-filled, ready to send directly to us.
-                            </p>
+                    {/*<div className="lg:col-span-2">*/}
+                    {/*    <div>*/}
+                    {/*        <h2 className="text-2xl font-semibold text-[#0B214A] mb-2">Send a Message</h2>*/}
+                    {/*        <p className="text-gray-500 text-sm mb-8">*/}
+                    {/*            Fill out the form below and click <strong>Send Message</strong> — your mail app will*/}
+                    {/*            open with everything pre-filled, ready to send directly to us.*/}
+                    {/*        </p>*/}
 
-                            <form onSubmit={handleSubmit} className="space-y-6">
-                                <div className="grid md:grid-cols-2 gap-6">
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="name">
-                                            Full Name <span className="text-red-500">*</span>
-                                        </label>
-                                        <input
-                                            id="name" name="name" type="text"
-                                            value={formData.name} onChange={handleChange}
-                                            placeholder="e.g. James Thompson"
-                                            className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors ${
-                                                errors.name ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'
-                                            }`}
-                                        />
-                                        {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
-                                    </div>
+                    {/*        <form onSubmit={handleSubmit} className="space-y-6">*/}
+                    {/*            <div className="grid md:grid-cols-2 gap-6">*/}
+                    {/*                <div>*/}
+                    {/*                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="name">*/}
+                    {/*                        Full Name <span className="text-red-500">*</span>*/}
+                    {/*                    </label>*/}
+                    {/*                    <input*/}
+                    {/*                        id="name" name="name" type="text"*/}
+                    {/*                        value={formData.name} onChange={handleChange}*/}
+                    {/*                        placeholder="e.g. James Thompson"*/}
+                    {/*                        className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors ${*/}
+                    {/*                            errors.name ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'*/}
+                    {/*                        }`}*/}
+                    {/*                    />*/}
+                    {/*                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}*/}
+                    {/*                </div>*/}
 
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="email">
-                                            Email Address <span className="text-red-500">*</span>
-                                        </label>
-                                        <input
-                                            id="email" name="email" type="email"
-                                            value={formData.email} onChange={handleChange}
-                                            placeholder="e.g. james@example.com"
-                                            className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors ${
-                                                errors.email ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'
-                                            }`}
-                                        />
-                                        {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
-                                    </div>
-                                </div>
+                    {/*                <div>*/}
+                    {/*                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="email">*/}
+                    {/*                        Email Address <span className="text-red-500">*</span>*/}
+                    {/*                    </label>*/}
+                    {/*                    <input*/}
+                    {/*                        id="email" name="email" type="email"*/}
+                    {/*                        value={formData.email} onChange={handleChange}*/}
+                    {/*                        placeholder="e.g. james@example.com"*/}
+                    {/*                        className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors ${*/}
+                    {/*                            errors.email ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'*/}
+                    {/*                        }`}*/}
+                    {/*                    />*/}
+                    {/*                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}*/}
+                    {/*                </div>*/}
+                    {/*            </div>*/}
 
-                                <div className="grid md:grid-cols-2 gap-6">
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="phone">
-                                            Phone Number <span className="text-gray-400 font-normal">(Optional)</span>
-                                        </label>
-                                        <input
-                                            id="phone" name="phone" type="tel"
-                                            value={formData.phone} onChange={handleChange}
-                                            placeholder="e.g. (850) 555-0100"
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"
-                                        />
-                                    </div>
+                    {/*            <div className="grid md:grid-cols-2 gap-6">*/}
+                    {/*                <div>*/}
+                    {/*                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="phone">*/}
+                    {/*                        Phone Number <span className="text-gray-400 font-normal">(Optional)</span>*/}
+                    {/*                    </label>*/}
+                    {/*                    <input*/}
+                    {/*                        id="phone" name="phone" type="tel"*/}
+                    {/*                        value={formData.phone} onChange={handleChange}*/}
+                    {/*                        placeholder="e.g. (850) 555-0100"*/}
+                    {/*                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"*/}
+                    {/*                    />*/}
+                    {/*                </div>*/}
 
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="department">
-                                            Regarding
-                                        </label>
-                                        <select
-                                            id="department" name="department"
-                                            value={formData.department} onChange={handleChange}
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"
-                                        >
-                                            {departments.map((dept) => (
-                                                <option key={dept.value} value={dept.value}>{dept.label}</option>
-                                            ))}
-                                        </select>
-                                    </div>
-                                </div>
+                    {/*                <div>*/}
+                    {/*                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="department">*/}
+                    {/*                        Regarding*/}
+                    {/*                    </label>*/}
+                    {/*                    <select*/}
+                    {/*                        id="department" name="department"*/}
+                    {/*                        value={formData.department} onChange={handleChange}*/}
+                    {/*                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"*/}
+                    {/*                    >*/}
+                    {/*                        {departments.map((dept) => (*/}
+                    {/*                            <option key={dept.value} value={dept.value}>{dept.label}</option>*/}
+                    {/*                        ))}*/}
+                    {/*                    </select>*/}
+                    {/*                </div>*/}
+                    {/*            </div>*/}
 
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="subject">
-                                        Subject
-                                    </label>
-                                    <input
-                                        id="subject" name="subject" type="text"
-                                        value={formData.subject} onChange={handleChange}
-                                        placeholder="Brief subject of your message"
-                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"
-                                    />
-                                </div>
+                    {/*            <div>*/}
+                    {/*                <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="subject">*/}
+                    {/*                    Subject*/}
+                    {/*                </label>*/}
+                    {/*                <input*/}
+                    {/*                    id="subject" name="subject" type="text"*/}
+                    {/*                    value={formData.subject} onChange={handleChange}*/}
+                    {/*                    placeholder="Brief subject of your message"*/}
+                    {/*                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors"*/}
+                    {/*                />*/}
+                    {/*            </div>*/}
 
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="message">
-                                        Message <span className="text-red-500">*</span>
-                                    </label>
-                                    <textarea
-                                        id="message" name="message" rows={6}
-                                        value={formData.message} onChange={handleChange}
-                                        placeholder="Write your message here..."
-                                        className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors resize-none ${
-                                            errors.message ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'
-                                        }`}
-                                    />
-                                    {errors.message && (
-                                        <p className="text-red-500 text-xs mt-1">{errors.message}</p>
-                                    )}
-                                </div>
+                    {/*            <div>*/}
+                    {/*                <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="message">*/}
+                    {/*                    Message <span className="text-red-500">*</span>*/}
+                    {/*                </label>*/}
+                    {/*                <textarea*/}
+                    {/*                    id="message" name="message" rows={6}*/}
+                    {/*                    value={formData.message} onChange={handleChange}*/}
+                    {/*                    placeholder="Write your message here..."*/}
+                    {/*                    className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0B214A]/20 focus:border-[#0B214A] transition-colors resize-none ${*/}
+                    {/*                        errors.message ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-[#F5F5F5]'*/}
+                    {/*                    }`}*/}
+                    {/*                />*/}
+                    {/*                {errors.message && (*/}
+                    {/*                    <p className="text-red-500 text-xs mt-1">{errors.message}</p>*/}
+                    {/*                )}*/}
+                    {/*            </div>*/}
 
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                    <p className="text-gray-500 text-xs">
-                                        <span className="text-red-500">*</span> Required fields. Clicking Send Message
-                                        will open your email app with your message pre-filled.
-                                    </p>
-                                    <button
-                                        type="submit"
-                                        className="flex items-center gap-2.5 bg-[#0B214A] text-white px-8 py-3.5 rounded-full font-medium hover:bg-[#1a3a6b] transition-colors flex-shrink-0"
-                                    >
-                                        <Send className="w-4 h-4" />
-                                        Send Message
-                                    </button>
-                                </div>
+                    {/*            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">*/}
+                    {/*                <p className="text-gray-500 text-xs">*/}
+                    {/*                    <span className="text-red-500">*</span> Required fields. Clicking Send Message*/}
+                    {/*                    will open your email app with your message pre-filled.*/}
+                    {/*                </p>*/}
+                    {/*                <button*/}
+                    {/*                    type="submit"*/}
+                    {/*                    className="flex items-center gap-2.5 bg-[#0B214A] text-white px-8 py-3.5 rounded-full font-medium hover:bg-[#1a3a6b] transition-colors flex-shrink-0"*/}
+                    {/*                >*/}
+                    {/*                    <Send className="w-4 h-4" />*/}
+                    {/*                    Send Message*/}
+                    {/*                </button>*/}
+                    {/*            </div>*/}
 
-                                {/* Fallback direct email */}
-                                <p className="text-xs text-gray-400 text-center">
-                                    Prefer to email directly?{' '}
-                                    <a
-                                        href={`mailto:${CONTACT_EMAIL}`}
-                                        className="text-[#0B214A] underline hover:text-[#C9A227]"
-                                    >
-                                        {CONTACT_EMAIL}
-                                    </a>
-                                </p>
-                            </form>
-                        </div>
-                    </div>
+                    {/*            /!* Fallback direct email *!/*/}
+                    {/*            <p className="text-xs text-gray-400 text-center">*/}
+                    {/*                Prefer to email directly?{' '}*/}
+                    {/*                <a*/}
+                    {/*                    href={`mailto:${CONTACT_EMAIL}`}*/}
+                    {/*                    className="text-[#0B214A] underline hover:text-[#C9A227]"*/}
+                    {/*                >*/}
+                    {/*                    {CONTACT_EMAIL}*/}
+                    {/*                </a>*/}
+                    {/*            </p>*/}
+                    {/*        </form>*/}
+                    {/*    </div>*/}
+                    {/*</div>*/}
                 </div>
             </section>
 
