@@ -6,3 +6,5 @@ build
 .next
 coverage
 .amplify
+# Sentry Config File
+.env.sentry-build-plugin
