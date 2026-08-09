@@ -1,13 +1,19 @@
 import type { Metadata } from 'next';
 import Home from './pages/Home';
+import { EventAnnouncementModal } from "@/components/EventModal";
 
 export const metadata: Metadata = {
-  title: 'Florida Conference Lay Organization | Home',
-  description: 'Empowering lay members to serve, lead, and strengthen the African Methodist Episcopal Churches throughout the 11th Episcopal District.',
+    title: 'Florida Conference Lay Organization | Home',
+    description: 'Empowering lay members to serve, lead, and strengthen the African Methodist Episcopal Churches throughout the 11th Episcopal District.',
 };
 
 export default function Page() {
-  return <Home />;
+    return (
+        <>
+            <EventAnnouncementModal />
+            <Home />
+        </>
+    );
 }
 
 // src/app/page.tsx

@@ -1,13 +1,36 @@
 "use client";
 
 import Link from 'next/link';
-import { ChevronRight, BookOpen, Church, Calendar, Video, Copy, Check } from 'lucide-react';
+import { ChevronRight, BookOpen, Church, Calendar, Video, Copy, Check, Users, MapPin } from 'lucide-react';
 import PanhandleMap from '../components/PanhandleMap';
 import { Hero } from '../components/Hero';
 import { useState } from 'react';
 
 const ZOOM_MEETING_ID = '744 813 9338';
 const ZOOM_LINK = `https://us05web.zoom.us/j/${ZOOM_MEETING_ID.replace(/\s/g, '')}`;
+
+type EventItem = {
+    title: string;
+    date: string;
+    location?: string;
+    description: string;
+    featured?: boolean;
+    href?: string;
+};
+
+const upcomingEvents: EventItem[] = [
+    {
+        title: '161st Session Florida Annual Conference',
+        date: 'August 26–28, 2026',
+        location: 'Gregg Chapel AMEC — Host Church',
+        description:
+            'Bishop Marvin C. Zanders, II, Presiding Prelate · The Reverend Cecil Williams, Host Pastor. Lay Night is Thursday, August 27 at 7:00 PM, preached by The Rev. Dr. Nikki Henry Clemons.',
+        featured: true,
+        href: '/events',
+    },
+    // Add more events here as they're scheduled — they'll render as standard cards
+    // below the featured conference card.
+];
 
 export default function Home() {
     const [copiedId, setCopiedId] = useState<number | null>(null);
@@ -34,68 +57,6 @@ export default function Home() {
                     <Hero onNavigate={handleNavigate} />
                 </div>
             </div>
-
-            {/* By The Numbers Section - Moved to right after Hero */}
-            {/*<section className="max-w-7xl mx-auto px-6 py-20">*/}
-            {/*    <div className="grid md:grid-cols-4 gap-6">*/}
-            {/*        <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">*/}
-            {/*            <p className="text-5xl font-bold text-[#C9A227] mb-2">20+</p>*/}
-            {/*            <p className="text-lg font-semibold text-[#0B214A]">Churches</p>*/}
-            {/*            <p className="text-sm text-gray-600 mt-2">Active congregations</p>*/}
-            {/*        </div>*/}
-            {/*        <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">*/}
-            {/*            <p className="text-5xl font-bold text-[#C9A227] mb-2">4</p>*/}
-            {/*            <p className="text-lg font-semibold text-[#0B214A]">Districts</p>*/}
-            {/*            <p className="text-sm text-gray-600 mt-2">Across North Florida</p>*/}
-            {/*        </div>*/}
-            {/*        <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">*/}
-            {/*            <p className="text-5xl font-bold text-[#C9A227] mb-2">500+</p>*/}
-            {/*            <p className="text-lg font-semibold text-[#0B214A]">Lay Members</p>*/}
-            {/*            <p className="text-sm text-gray-600 mt-2">Serving in ministry</p>*/}
-            {/*        </div>*/}
-            {/*        <div className="bg-white rounded-2xl shadow-md p-8 text-center border border-gray-100">*/}
-            {/*            <p className="text-5xl font-bold text-[#C9A227] mb-2">11th</p>*/}
-            {/*            <p className="text-lg font-semibold text-[#0B214A]">Episcopal District</p>*/}
-            {/*            <p className="text-sm text-gray-600 mt-2">AME Church</p>*/}
-            {/*        </div>*/}
-            {/*    </div>*/}
-            {/*</section>*/}
-            {/*<section className="max-w-7xl mx-auto px-6 py-24">*/}
-            {/*    <div className="text-center max-w-4xl mx-auto mb-16">*/}
-            {/*        <h2 className="text-4xl font-serif text-[#0B214A] mb-6">Our Mission</h2>*/}
-            {/*        <p className="text-lg text-gray-700 leading-relaxed">*/}
-            {/*            To create a love and appreciation for the History and Principles of African Methodism, preserve the legacy of Richard Allen, educate and empower the laity, strengthen stewardship, support the total program of the Church, and engage our communities through Christian service and social action.*/}
-            {/*        </p>*/}
-            {/*    </div>*/}
-
-            {/*    <div className="grid md:grid-cols-3 gap-8">*/}
-            {/*        {[*/}
-            {/*            {*/}
-            {/*                title: 'History & Heritage',*/}
-            {/*                description: 'Keep the memory of Richard Allen alive and deepen appreciation for African Methodism and our Methodist heritage.',*/}
-            {/*                color: 'bg-[#0B214A]',*/}
-            {/*            },*/}
-            {/*            {*/}
-            {/*                title: 'Christian Education',*/}
-            {/*                description: 'Study the Discipline, strengthen leadership, and equip lay members for effective ministry and service.',*/}
-            {/*                color: 'bg-[#1E3A8A]',*/}
-            {/*            },*/}
-            {/*            {*/}
-            {/*                title: 'Stewardship & Service',*/}
-            {/*                description: 'Support the Church\'s mission through faithful stewardship, community outreach, and social action.',*/}
-            {/*                color: 'bg-slate-800',*/}
-            {/*            },*/}
-            {/*        ].map((pillar, index) => (*/}
-            {/*            <div*/}
-            {/*                key={index}*/}
-            {/*                className={`${pillar.color} text-white rounded-2xl p-8 hover:scale-105 transition-transform shadow-md`}*/}
-            {/*            >*/}
-            {/*                <h3 className="text-2xl font-bold mb-4">{pillar.title}</h3>*/}
-            {/*                <p className="text-gray-100 leading-relaxed">{pillar.description}</p>*/}
-            {/*            </div>*/}
-            {/*        ))}*/}
-            {/*    </div>*/}
-            {/*</section>*/}
 
             {/* Officer Spotlight Section */}
             <section className="bg-[#F5F5F5] py-24">
@@ -221,30 +182,103 @@ export default function Home() {
                     </div>
                 </div>
             </section>
-            {/* Upcoming Events Preview */}
-                  ``  <section className="bg-[#F5F5F5] py-24">
-                        <div className="max-w-7xl mx-auto px-6">
-                            <div className="text-center">
-                                <h2 className="text-4xl font-serif text-[#0B214A] mb-3">Upcoming Events</h2>
-                                <p className="text-gray-600 text-lg mb-8">Additional event details coming soon</p>
-                                <div className="bg-white rounded-2xl p-12 border border-gray-200 shadow-md">
-                                    <Calendar className="w-16 h-16 text-[#C9A227] mx-auto mb-4 opacity-50" />
-                                    <p className="text-gray-600 text-lg mb-6">
-                                        We're planning exciting conferences, workshops, and community events throughout 2026.
-                                    </p>
-                                    <p className="text-gray-500 text-sm mb-8">
-                                        Check back soon for dates and registration information, or contact us to join our mailing list.
-                                    </p>
-                                    <Link
-                                        href="/events"
-                                        className="inline-flex items-center gap-2 bg-[#0B214A] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#1a3a6b] transition-colors"
-                                    >
-                                        View Events Page <ChevronRight className="w-4 h-4" />
-                                    </Link>
+
+            {/* Upcoming Events */}
+            <section className="bg-[#F5F5F5] py-24">
+                <div className="max-w-7xl mx-auto px-6">
+                    <div className="text-center mb-16">
+                        <h2 className="text-4xl font-serif text-[#0B214A] mb-3">Upcoming Events</h2>
+                        <p className="text-gray-600 text-lg">Conferences, gatherings, and community initiatives</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                        {upcomingEvents.map((event, idx) =>
+                            event.featured ? (
+                                <div
+                                    key={idx}
+                                    className="md:col-span-2 bg-gradient-to-br from-[#0B214A] to-[#123167] rounded-2xl p-8 md:p-10 relative overflow-hidden border-2 border-[#C9A227]"
+                                >
+                                    <div className="absolute top-0 right-0 w-64 h-64 bg-[#C9A227]/10 rounded-full -mr-32 -mt-32" />
+                                    <div className="relative">
+                                        <div className="inline-flex items-center gap-2 bg-[#C9A227] text-[#0B214A] text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full mb-4">
+                                            <Calendar className="w-3.5 h-3.5" />
+                                            Featured Event
+                                        </div>
+                                        <h3 className="text-3xl md:text-4xl font-bold text-white mb-2">
+                                            {event.title}
+                                        </h3>
+                                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-[#C9A227] font-semibold text-lg mb-6">
+                                            <span className="flex items-center gap-2">
+                                                <Calendar className="w-4 h-4" /> {event.date}
+                                            </span>
+                                            {event.location && (
+                                                <span className="flex items-center gap-2">
+                                                    <MapPin className="w-4 h-4" /> {event.location}
+                                                </span>
+                                            )}
+                                        </div>
+                                        <p className="text-gray-200 leading-relaxed mb-6 max-w-3xl">
+                                            {event.description}
+                                        </p>
+                                        {event.href && (
+                                            <Link
+                                                href={event.href}
+                                                className="inline-flex items-center gap-2 bg-[#C9A227] text-[#0B214A] px-6 py-3 rounded-lg font-semibold hover:bg-[#D4AF37] transition-colors"
+                                            >
+                                                View Full Details <ChevronRight className="w-4 h-4" />
+                                            </Link>
+                                        )}
+                                    </div>
                                 </div>
+                            ) : (
+                                <div
+                                    key={idx}
+                                    className="bg-white rounded-2xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-all"
+                                >
+                                    <h3 className="text-xl font-bold text-[#0B214A] mb-2">{event.title}</h3>
+                                    <div className="flex flex-col gap-1 text-sm text-gray-600 mb-4">
+                                        <span className="flex items-center gap-2">
+                                            <Calendar className="w-4 h-4 text-[#C9A227]" /> {event.date}
+                                        </span>
+                                        {event.location && (
+                                            <span className="flex items-center gap-2">
+                                                <MapPin className="w-4 h-4 text-[#C9A227]" /> {event.location}
+                                            </span>
+                                        )}
+                                    </div>
+                                    <p className="text-gray-600 text-sm leading-relaxed mb-4">{event.description}</p>
+                                    {event.href && (
+                                        <Link
+                                            href={event.href}
+                                            className="inline-flex items-center gap-1 text-[#0B214A] text-sm font-semibold hover:gap-2 transition-all"
+                                        >
+                                            Learn More <ChevronRight className="w-4 h-4" />
+                                        </Link>
+                                    )}
+                                </div>
+                            )
+                        )}
+
+                        {upcomingEvents.length <= 1 && (
+                            <div className="md:col-span-2 bg-white rounded-2xl p-10 border border-dashed border-gray-300 text-center">
+                                <Calendar className="w-10 h-10 text-[#C9A227] mx-auto mb-3 opacity-50" />
+                                <p className="text-gray-500 text-sm">
+                                    More events will be added here as they're scheduled — check back soon.
+                                </p>
                             </div>
-                        </div>
-                    </section>``
+                        )}
+                    </div>
+
+                    <div className="text-center mt-12">
+                        <Link
+                            href="/events"
+                            className="inline-flex items-center gap-2 bg-[#0B214A] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#1a3a6b] transition-colors"
+                        >
+                            View All Events <ChevronRight className="w-4 h-4" />
+                        </Link>
+                    </div>
+                </div>
+            </section>
 
             {/* Regional Presence - Our Churches */}
             <PanhandleMap />
@@ -259,12 +293,6 @@ export default function Home() {
                             The Florida Conference Lay Organization is active, growing, and making a real difference. Join us in advancing the mission of the African Methodist Episcopal Church.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            {/*<Link*/}
-                            {/*    href="/get-involved"*/}
-                            {/*    className="inline-block bg-white text-[#0B214A] px-10 py-4 rounded-xl font-bold hover:bg-gray-100 shadow-md transition-colors text-lg"*/}
-                            {/*>*/}
-                            {/*    Get Involved*/}
-                            {/*</Link>*/}
                             <Link
                                 href="/donate"
                                 className="inline-block bg-[#C9A227] text-[#0B214A] px-10 py-4 rounded-xl font-bold hover:bg-[#D4AF37] shadow-md transition-colors text-lg"
@@ -276,9 +304,6 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Quarterly Zoom Meetings Featured Section */}
-
-            {/* ...existing code... */}
             <section className="bg-[#0B214A] text-white py-20">
                 <div className="max-w-4xl mx-auto px-6">
                     <div className="flex flex-col md:flex-row items-center gap-12">

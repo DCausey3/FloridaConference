@@ -57,7 +57,7 @@ const resourceCategories: ResourceCategory[] = [
                 title: 'Find Your Polling Location',
                 description:
                     'Use the Florida Division of Elections portal to find your polling place for upcoming elections.',
-                url: 'https://dos.fl.gov/elections/for-voters/voting/find-your-polling-place',
+                url: 'https://dos.fl.gov/elections/for-voters/check-your-voter-status-and-polling-place/voter-precinct-lookup/',
                 tags: ['Polling', 'Location'],
             },
             {
@@ -83,13 +83,7 @@ const resourceCategories: ResourceCategory[] = [
         subtitle: "Know your rights under Florida's new voter laws and how to protect your vote",
         color: 'bg-amber-50 border-amber-200 text-amber-800',
         resources: [
-            {
-                title: 'Check Your Voter Registration Status — Act Now',
-                description:
-                    "Florida's HB 991 (SAVE Act) introduced new citizenship verification requirements. Verify your registration is active and your documents are in order before the next election.",
-                url: 'https://bit.ly/4c27Ov2',
-                tags: ['Check Status', 'Registration', 'Urgent'],
-            },
+
             {
                 title: 'What is HB 991 (Florida SAVE Act)?',
                 description:

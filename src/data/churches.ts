@@ -360,7 +360,7 @@ export const churches: Churches[] = [
         name: 'Friendship AME Church',
         district: 'Marianna',
         city: 'Chattahoochee',
-        address: '401 Reed Street, Chattahoochee, FL 32324',
+        address: '401 Martin Luther King, Jr. Blvd, Chattahoochee, FL 32324',
         phone: '850-663-4771',
     },
     {
@@ -863,7 +863,7 @@ export const churches: Churches[] = [
         name: 'New Bethel AME Church',
         district: 'Quincy-Monticello',
         city: 'Quincy',
-        address: '23209 Blue Star Memorial Hwy, Quincy, FL 32351',
+        address: '6496 Ashville Highway, Monticello, Florida 32344',
         phone: '850-627-3859',
     },
     {

@@ -72,11 +72,11 @@ const documents: Document[] = [
         category: 'Official Statements',
         date: 'April 2026',
         description:
-            'Official V-Alert statement from the Florida Conference Lay Organization regarding voter mobilization and civic engagement efforts.',
+            'FCLO Voter Alert Statement.',
         fileSize: '—',
         type: 'PDF',
         available: true,
-        filename: 'Patterson_V_Alert.pdf',
+        filename: 'FCLO Voter Alert Statement.pdf',
     },
 
     // ...existing code...

@@ -40,8 +40,15 @@ const COUNTY_BASE: Record<string, { name: string; seat: string; inConference: bo
     '12063': { name: 'Jackson',    seat: 'Marianna',         inConference: true  },
     '12039': { name: 'Gadsden',    seat: 'Quincy',           inConference: true  },
     '12073': { name: 'Leon',       seat: 'Tallahassee',      inConference: true  },
-    '12065': { name: 'Jefferson',  seat: 'Monticello',       inConference: false },
+    '12065': { name: 'Jefferson',  seat: 'Monticello',       inConference: true  },
     '12079': { name: 'Madison',    seat: 'Madison',          inConference: true  },
+    '12005': { name: 'Bay',        seat: 'Panama City',      inConference: true  },
+    '12037': { name: 'Franklin',   seat: 'Apalachicola',     inConference: true  },
+    '12013': { name: 'Calhoun',    seat: 'Blountstown',      inConference: true  },
+    '12045': { name: 'Gulf',       seat: 'Port St. Joe',     inConference: true  },
+    '12129': { name: 'Wakulla',    seat: 'Crawfordville',    inConference: true  },
+    '12077': { name: 'Liberty',    seat: 'Bristol',          inConference: true  },
+    '12123': { name: 'Taylor',     seat: 'Perry',            inConference: true  },
 };
 
 const PANHANDLE_FIPS   = new Set(Object.keys(COUNTY_BASE));
@@ -63,13 +70,17 @@ const CITY_TO_FIPS: Record<string, string | null> = {
     'Campbellton': '12063', 'Grand Ridge': '12063', 'Greenwood': '12063',
     'Sneads': '12063',
     'Quincy': '12039', 'Gretna': '12039', 'Greensboro': '12039', 'Havana': '12039',
-    'Tallahassee': '12073', 'Crawfordville': '12073',
+    'Chattahoochee': '12039',
+    'Tallahassee': '12073',
     'Monticello': '12065', 'Wacissa': '12065',
     'Madison': '12079', 'Greenville': '12079', 'Lamont': '12079',
-    'Apalachicola': null, 'Carrabelle': null, 'Port St. Joe': null,
-    'Blountstown': null, 'Wewahitchka': null, 'Bristol': null,
-    'Mt. Pleasant': null, 'Chattahoochee': null, 'Perry': null,
-    'Springfield': null, 'Lynn Haven': null, 'Panama City': null,
+    'Panama City': '12005', 'Springfield': '12005', 'Lynn Haven': '12005',
+    'Apalachicola': '12037', 'Carrabelle': '12037',
+    'Blountstown': '12013',
+    'Port St. Joe': '12045', 'Wewahitchka': '12045',
+    'Crawfordville': '12129', 'Mt. Pleasant': '12129',
+    'Bristol': '12077',
+    'Perry': '12123',
 };
 
 const META: Record<string, CountyMeta> = Object.fromEntries(
