@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 export default function Page() {
     return (
         <>
-            <EventAnnouncementModal />
             <Home />
         </>
     );
