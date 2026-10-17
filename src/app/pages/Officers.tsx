@@ -56,7 +56,7 @@ const officers: Officer[] = [
         phone: '(555) 234-5678',
         bio: '1st Vice President of the Florida Conference Lay Organization.',
         category: 'Conference',
-        image: '/leadership/Chill.png',
+        image: '/leadership/Chill.jpg',
     },
     {
         id: 5,

@@ -1,13 +1,15 @@
 "use client";
 
 import Link from 'next/link';
-import { ChevronRight, BookOpen, Church, Calendar, Video, Copy, Check, Users, MapPin } from 'lucide-react';
+import { ChevronRight, BookOpen, Church, Calendar, Video, Copy, Check, MapPin, Clock } from 'lucide-react';
 import PanhandleMap from '../components/PanhandleMap';
 import { Hero } from '../components/Hero';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { ZOOM_MEETING_ID, ZOOM_LINK, getUpcomingMeetings } from '../../lib/quarterlyMeetings';
 
-const ZOOM_MEETING_ID = '744 813 9338';
-const ZOOM_LINK = `https://us05web.zoom.us/j/${ZOOM_MEETING_ID.replace(/\s/g, '')}`;
+// Derived from the function's return type so this works whether or not
+// ../lib/quarterlyMeetings exports a QuarterlyMeeting type.
+type QuarterlyMeeting = ReturnType<typeof getUpcomingMeetings>[number];
 
 type EventItem = {
     title: string;
@@ -19,30 +21,47 @@ type EventItem = {
 };
 
 const upcomingEvents: EventItem[] = [
-    {
-        title: '161st Session Florida Annual Conference',
-        date: 'August 26–28, 2026',
-        location: 'Gregg Chapel AMEC — Host Church',
-        description:
-            'Bishop Marvin C. Zanders, II, Presiding Prelate · The Reverend Cecil Williams, Host Pastor. Lay Night is Thursday, August 27 at 7:00 PM, preached by The Rev. Dr. Nikki Henry Clemons.',
-        featured: true,
-        href: '/events',
-    },
+
     // Add more events here as they're scheduled — they'll render as standard cards
     // below the featured conference card.
 ];
 
 export default function Home() {
-    const [copiedId, setCopiedId] = useState<number | null>(null);
+    const [copied, setCopied] = useState(false);
+    const [upcomingMeetings, setUpcomingMeetings] = useState<QuarterlyMeeting[]>([]);
+    const [meetingsLoaded, setMeetingsLoaded] = useState(false);
+
+    // Computed on the client after mount so "upcoming" is based on the visitor's
+    // current date (not the date the page was built) and avoids hydration mismatches.
+    useEffect(() => {
+        setUpcomingMeetings(getUpcomingMeetings());
+        setMeetingsLoaded(true);
+    }, []);
 
     const handleNavigate = (page: string) => {
         window.location.href = `/${page}`;
     };
 
-    const handleCopy = (id: number) => {
-        navigator.clipboard.writeText(ZOOM_MEETING_ID);
-        setCopiedId(id);
-        setTimeout(() => setCopiedId(null), 2500);
+    const handleCopy = async () => {
+        try {
+            await navigator.clipboard.writeText(ZOOM_MEETING_ID);
+        } catch {
+            // Fallback for non-HTTPS pages or denied clipboard permission
+            const textarea = document.createElement('textarea');
+            textarea.value = ZOOM_MEETING_ID;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+            } catch {
+                return; // Couldn't copy; don't show the "Copied" state
+            }
+            document.body.removeChild(textarea);
+        }
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2500);
     };
 
     return (
@@ -114,12 +133,15 @@ export default function Home() {
                     </div>
                 </div>
             </section>
-            <section className="bg-[#0B214A] py-20">
-                <div className="max-w-7xl mx-auto px-6">
+
+            {/* Quarterly Zoom Meetings */}
+            <section className="bg-[#0B214A] py-20 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-96 h-96 bg-[#C9A227]/5 rounded-full blur-3xl pointer-events-none" />
+                <div className="max-w-7xl mx-auto px-6 relative z-10">
                     <div className="text-center mb-12">
-                        <div className="inline-flex items-center gap-2 bg-[#C9A227]/20 px-4 py-2 rounded-full mb-4">
+                        <div className="inline-flex items-center gap-2 bg-[#C9A227]/20 px-4 py-2 rounded-full mb-4 border border-[#C9A227]/30">
                             <Video className="w-4 h-4 text-[#C9A227]" />
-                            <span className="text-sm font-semibold text-[#C9A227]">Virtual Meetings</span>
+                            <span className="text-sm font-semibold text-[#C9A227]">Virtual Gatherings</span>
                         </div>
                         <h2 className="text-4xl font-serif text-white mb-3">Quarterly Zoom Meetings</h2>
                         <p className="text-gray-300 text-lg max-w-2xl mx-auto">
@@ -127,46 +149,104 @@ export default function Home() {
                         </p>
                     </div>
 
-                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                        {[
-                            { date: 'March 2026', title: '1st Quarter Business Meeting' },
-                            { date: 'May 2026', title: '2nd Quarter Business Meeting' },
-                            { date: 'August 2026', title: '3rd Quarter Business Meeting' },
-                            { date: 'November 2026', title: '4th Quarter Business Meeting' },
-                        ].map((meeting, idx) => (
-                            <div key={idx} className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-[#C9A227]/30 hover:border-[#C9A227] transition-colors">
-                                <div className="text-[#C9A227] font-bold text-lg mb-1">{meeting.date}</div>
-                                <div className="text-white text-sm">{meeting.title}</div>
+                    {!meetingsLoaded ? (
+                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8" aria-hidden="true">
+                            {[0, 1, 2, 3].map((i) => (
+                                <div
+                                    key={i}
+                                    className="bg-white/5 rounded-lg p-4 border border-[#C9A227]/10 h-[88px] animate-pulse"
+                                />
+                            ))}
+                        </div>
+                    ) : upcomingMeetings.length === 1 ? (
+                        // Special Prominent View when exactly ONE meeting is present
+                        <div className="mb-8 bg-gradient-to-r from-white/10 via-white/15 to-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 border-2 border-[#C9A227] shadow-xl relative overflow-hidden">
+                            <div className="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                                <Calendar className="w-48 h-48 text-[#C9A227]" />
                             </div>
-                        ))}
-                    </div>
+                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+                                <div>
+                                    <div className="inline-flex items-center gap-1.5 bg-[#C9A227] text-[#0B214A] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                                        <Clock className="w-3.5 h-3.5" /> Next Upcoming Meeting
+                                    </div>
+                                    <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                                        {upcomingMeetings[0].title}
+                                    </h3>
+                                    <p className="text-[#C9A227] font-semibold text-xl flex items-center gap-2">
+                                        <Calendar className="w-5 h-5" /> {upcomingMeetings[0].date}
+                                    </p>
+                                </div>
+                                <div className="flex flex-col sm:flex-row gap-3">
+                                    <a
+                                        href={ZOOM_LINK}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center justify-center gap-2 bg-[#C9A227] hover:bg-[#d4b03a] text-[#0B214A] font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5"
+                                    >
+                                        <Video className="w-5 h-5" />
+                                        Join Meeting Now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    ) : upcomingMeetings.length > 1 ? (
+                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                            {upcomingMeetings.map((meeting, index) => (
+                                <div
+                                    key={meeting.id}
+                                    className={`backdrop-blur-sm rounded-xl p-5 transition-all ${
+                                        index === 0
+                                            ? 'bg-white/15 border-2 border-[#C9A227] shadow-lg'
+                                            : 'bg-white/10 border border-[#C9A227]/30 hover:border-[#C9A227]'
+                                    }`}
+                                >
+                                    {index === 0 && (
+                                        <span className="text-[10px] font-bold tracking-wider uppercase text-[#C9A227] bg-[#C9A227]/20 px-2 py-0.5 rounded mb-2 inline-block">
+                                            Next Up
+                                        </span>
+                                    )}
+                                    <div className="text-[#C9A227] font-bold text-lg mb-1">{meeting.date}</div>
+                                    <div className="text-white text-sm font-medium">{meeting.title}</div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="bg-white/5 backdrop-blur-sm border border-dashed border-[#C9A227]/30 rounded-2xl p-8 text-center mb-8 max-w-2xl mx-auto">
+                            <Calendar className="w-10 h-10 text-[#C9A227] mx-auto mb-3 opacity-60" />
+                            <h3 className="text-white font-bold text-lg mb-1">No Upcoming Meetings Scheduled</h3>
+                            <p className="text-gray-300 text-sm">
+                                Specific upcoming meeting dates will be announced via email as soon as they are finalized.
+                            </p>
+                        </div>
+                    )}
 
-                    <div className="bg-white/5 backdrop-blur-sm border border-[#C9A227]/30 rounded-xl p-8">
-                        <div className="grid md:grid-cols-2 gap-8">
+                    <div className="bg-white/5 backdrop-blur-sm border border-[#C9A227]/30 rounded-2xl p-8">
+                        <div className="grid md:grid-cols-2 gap-8 items-center">
                             <div>
-                                <p className="text-gray-300 text-sm mb-2">MEETING ID</p>
-                                <p className="text-white font-mono font-bold text-2xl mb-4">{ZOOM_MEETING_ID}</p>
-                                <p className="text-gray-400 text-sm">
-                                    Use this meeting ID to join any of our quarterly Zoom meetings. Specific dates and times are announced via email.
+                                <p className="text-[#C9A227] text-xs font-bold uppercase tracking-wider mb-2">Permanent Meeting Credentials</p>
+                                <p className="text-white font-mono font-bold text-3xl mb-3 tracking-wider">{ZOOM_MEETING_ID}</p>
+                                <p className="text-gray-300 text-sm leading-relaxed">
+                                    Use this meeting ID to join any of our scheduled quarterly Zoom sessions. Keep this handy for quick access.
                                 </p>
                             </div>
-                            <div className="flex flex-col gap-3">
+                            <div className="flex flex-col sm:flex-row gap-3">
                                 <button
-                                    onClick={() => handleCopy(0)}
-                                    className="flex items-center justify-center gap-2 bg-white/10 hover:bg-[#C9A227]/20 text-[#C9A227] font-semibold px-6 py-3 rounded-lg transition-colors border border-[#C9A227]/30"
+                                    type="button"
+                                    onClick={handleCopy}
+                                    className="flex-1 flex items-center justify-center gap-2 bg-white/10 hover:bg-[#C9A227]/20 text-[#C9A227] font-semibold px-6 py-3.5 rounded-xl transition-colors border border-[#C9A227]/30"
                                 >
-                                    {copiedId === 0
-                                        ? <><Check className="w-5 h-5" /> Meeting ID Copied</>
-                                        : <><Copy className="w-5 h-5" /> Copy Meeting ID</>}
+                                    {copied
+                                        ? <><Check className="w-5 h-5" /> ID Copied</>
+                                        : <><Copy className="w-5 h-5" /> Copy ID</>}
                                 </button>
                                 <a
                                     href={ZOOM_LINK}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center justify-center gap-2 bg-[#C9A227] hover:bg-[#d4b03a] text-[#0B214A] font-semibold px-6 py-3 rounded-lg transition-colors"
+                                    className="flex-1 flex items-center justify-center gap-2 bg-[#C9A227] hover:bg-[#d4b03a] text-[#0B214A] font-bold px-6 py-3.5 rounded-xl transition-colors shadow-md"
                                 >
                                     <Video className="w-5 h-5" />
-                                    Join Zoom Meeting
+                                    Launch Zoom
                                 </a>
                             </div>
                         </div>
@@ -175,9 +255,9 @@ export default function Home() {
                     <div className="text-center mt-8">
                         <Link
                             href="/events"
-                            className="inline-flex items-center gap-2 text-[#C9A227] font-semibold hover:text-white transition-colors"
+                            className="inline-flex items-center gap-2 text-[#C9A227] font-semibold hover:text-white transition-colors text-sm"
                         >
-                            View All Events <ChevronRight className="w-4 h-4" />
+                            View All Events & Schedule <ChevronRight className="w-4 h-4" />
                         </Link>
                     </div>
                 </div>
