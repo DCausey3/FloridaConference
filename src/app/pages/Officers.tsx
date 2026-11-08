@@ -116,7 +116,7 @@ const officers: Officer[] = [
         phone: '(555) 678-9012',
         bio: 'Treasurer for the Florida Conference Lay Organization.',
         category: 'Conference',
-        image: '/leadership/LaTashaJones.png',
+        image: '/leadership/LaTashaJones.jpeg',
     },
     {
         id: 8,
@@ -279,7 +279,7 @@ function OfficerCard({ officer, isPresident = false }: { officer: Officer; isPre
                         src={officer.image}
                         alt={officer.name}
                         loading="lazy"
-                        className="w-auto object-contain object-bottom"
+                        className="w-auto rounded-xl object-contain object-bottom"
                         style={{
                             maxHeight: isPresident ? '210px' : '185px',
                             filter: 'drop-shadow(0 8px 16px rgba(11,33,74,0.15))',
@@ -385,7 +385,7 @@ export default function OfficersAndCommittees() {
                                         src={dp.image}
                                         alt={dp.name}
                                         loading="lazy"
-                                        className="max-h-36 w-auto object-contain object-bottom"
+                                        className="max-h-36 w-auto rounded-xl object-contain object-bottom"
                                         style={{ filter: 'drop-shadow(0 6px 12px rgba(11,33,74,0.12))' }}
                                     />
                                 ) : (
