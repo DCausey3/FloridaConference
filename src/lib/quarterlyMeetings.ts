@@ -14,12 +14,21 @@ export const ZOOM_LINK = `https://us05web.zoom.us/j/${ZOOM_MEETING_ID.replace(/\
 export const quarterlyMeetings: QuarterlyMeeting[] = [
     {
         id: 102,
-        title: '2nd Quarter Business Meeting', // confirm 2nd vs 3rd with the client
+        title: '3rd Quarter Business Meeting',
         date: 'October 31, 2026',
         time: 'TBD',
         location: 'Zoom — Virtual',
         description:
             'Quarterly business meeting for all Florida Conference Lay Organization members. Join via Zoom using the meeting ID.',
+    },
+    {
+        id: 105,
+        title: 'Conference Lay Meeting',
+        date: 'January 31, 2027',
+        time: '10:00 AM',
+        location: 'Zoom — Virtual',
+        description:
+            'Conference Lay Meeting for all Florida Conference Lay Organization members. Join via Zoom using the meeting ID.',
     },
     // {
     //     id: 104,

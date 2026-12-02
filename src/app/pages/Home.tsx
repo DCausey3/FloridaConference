@@ -6,6 +6,7 @@ import PanhandleMap from '../components/PanhandleMap';
 import { Hero } from '../components/Hero';
 import { useState, useEffect } from 'react';
 import { ZOOM_MEETING_ID, ZOOM_LINK, getUpcomingMeetings } from '../../lib/quarterlyMeetings';
+import ChristmasFellowshipCard from '../components/ChristmasFellowshipCard';
 
 // Derived from the function's return type so this works whether or not
 // ../lib/quarterlyMeetings exports a QuarterlyMeeting type.
@@ -174,6 +175,9 @@ export default function Home() {
                                     </h3>
                                     <p className="text-[#C9A227] font-semibold text-xl flex items-center gap-2">
                                         <Calendar className="w-5 h-5" /> {upcomingMeetings[0].date}
+                                        {upcomingMeetings[0].time && upcomingMeetings[0].time !== 'TBD' && (
+                                            <span className="text-white/80 font-medium text-base">· {upcomingMeetings[0].time}</span>
+                                        )}
                                     </p>
                                 </div>
                                 <div className="flex flex-col sm:flex-row gap-3">
@@ -269,6 +273,10 @@ export default function Home() {
                     <div className="text-center mb-16">
                         <h2 className="text-4xl font-serif text-[#0B214A] mb-3">Upcoming Events</h2>
                         <p className="text-gray-600 text-lg">Conferences, gatherings, and community initiatives</p>
+                    </div>
+
+                    <div className="mb-8">
+                        <ChristmasFellowshipCard />
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-6">

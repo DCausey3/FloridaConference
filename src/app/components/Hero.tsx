@@ -3,6 +3,7 @@
 import React from 'react';
 import { ArrowRight, Info, FileText, Users } from 'lucide-react';
 import { motion, Variants,easeOut } from "framer-motion";
+import ChristmasPill from './ChristmasPill';
 
 type Page = 'home' | 'officers' | 'events' | 'resources' | 'about' | 'our-church' | 'budget' | 'donate' | 'churches';
 
@@ -86,6 +87,10 @@ export function Hero({ onNavigate }: HeroProps) {
                             >
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#C8A550]" />
                                 11th Episcopal District
+                            </motion.div>
+
+                            <motion.div variants={fadeUp(0.2)} initial="hidden" animate="visible">
+                                <ChristmasPill />
                             </motion.div>
 
                             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] font-bold text-white">
