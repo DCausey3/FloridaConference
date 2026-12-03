@@ -3,13 +3,14 @@
 
 export const CHRISTMAS_FELLOWSHIP = {
   title: 'Florida Conference Christmas Fellowship',
-  tagline: 'Join your Florida Conference family for an evening of fellowship, food, and Christmas joy!',
+  tagline: 'An evening of fellowship, faith, and Christmas joy with your Florida Conference family.',
   dateLabel: 'Saturday, December 12, 2026',
   isoDate: '2026-12-12',
+  startsAt: '2026-12-12T00:00:00',
   endsAt: '2026-12-12T23:59:59',
   price: '$40',
   time: '',
-  location: '',
+  location: 'Greater Tanner Chapel AME Church',
   ticketNote: 'Members are asked to purchase tickets through their District Lay President.',
   ticketHref: '/churches',
   ticketLabel: 'Find Your District Lay President',

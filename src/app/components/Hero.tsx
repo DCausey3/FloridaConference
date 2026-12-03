@@ -3,12 +3,12 @@
 import React from 'react';
 import { ArrowRight, Info, FileText, Users } from 'lucide-react';
 import { motion, Variants,easeOut } from "framer-motion";
-import ChristmasPill from './ChristmasPill';
 
 type Page = 'home' | 'officers' | 'events' | 'resources' | 'about' | 'our-church' | 'budget' | 'donate' | 'churches';
 
 interface HeroProps {
     onNavigate: (page: Page) => void;
+    part?: 'all' | 'banner' | 'links';
 }
 
 const wordVariants: Variants = {
@@ -43,12 +43,13 @@ const fadeUp = (delay = 0): Variants => ({
     },
 });
 
-export function Hero({ onNavigate }: HeroProps) {
+export function Hero({ onNavigate, part = 'all' }: HeroProps) {
     return (
-        <section className="overflow-hidden">
+        <section className={part === 'banner' ? 'h-full overflow-hidden' : 'overflow-hidden'}>
             {/* ── Dark Navy Hero ── */}
+            {part !== 'links' && (
             <div
-                className="relative"
+                className={part === 'banner' ? 'relative h-full' : 'relative'}
                 style={{
                     background: '#0B214A',
                     backgroundImage: `
@@ -87,10 +88,6 @@ export function Hero({ onNavigate }: HeroProps) {
                             >
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#C8A550]" />
                                 11th Episcopal District
-                            </motion.div>
-
-                            <motion.div variants={fadeUp(0.2)} initial="hidden" animate="visible">
-                                <ChristmasPill />
                             </motion.div>
 
                             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] font-bold text-white">
@@ -205,8 +202,10 @@ export function Hero({ onNavigate }: HeroProps) {
                     </div>
                 </div>
             </div>
+            )}
 
             {/* ── Quick Links ── */}
+            {part !== 'banner' && (
             <div className="bg-[#f9f7f3] px-6 py-10">
                 <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-5">
                     {[
@@ -248,6 +247,7 @@ export function Hero({ onNavigate }: HeroProps) {
                     ))}
                 </div>
             </div>
+            )}
         </section>
     );
 }

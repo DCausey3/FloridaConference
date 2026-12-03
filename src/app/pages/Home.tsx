@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { ChevronRight, BookOpen, Church, Calendar, Video, Copy, Check, MapPin, Clock } from 'lucide-react';
 import PanhandleMap from '../components/PanhandleMap';
 import { Hero } from '../components/Hero';
+import HeroCarousel from '../components/HeroCarousel';
 import { useState, useEffect } from 'react';
 import { ZOOM_MEETING_ID, ZOOM_LINK, getUpcomingMeetings } from '../../lib/quarterlyMeetings';
-import ChristmasFellowshipCard from '../components/ChristmasFellowshipCard';
 
 // Derived from the function's return type so this works whether or not
 // ../lib/quarterlyMeetings exports a QuarterlyMeeting type.
@@ -67,16 +67,11 @@ export default function Home() {
 
     return (
         <div>
-            {/* Background Wrapper for the Hero Section */}
-            <div className="relative bg-gradient-to-b from-slate-50 via-white to-white border-b border-gray-100">
-                {/* Optional: Subtle architectural grid line pattern overlay to anchor the design */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#0B214A05_1px,transparent_1px),linear-gradient(to_bottom,#0B214A05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+            {/* Rotating banner: Christmas (until Dec 12) + main hero */}
+            <HeroCarousel onNavigate={handleNavigate} />
 
-                {/* The Hero component structure inside */}
-                <div className="relative z-10">
-                    <Hero onNavigate={handleNavigate} />
-                </div>
-            </div>
+            {/* Quick links stay put under the rotating banner */}
+            <Hero onNavigate={handleNavigate} part="links" />
 
             {/* Officer Spotlight Section */}
             <section className="bg-[#F5F5F5] py-24">
@@ -273,10 +268,6 @@ export default function Home() {
                     <div className="text-center mb-16">
                         <h2 className="text-4xl font-serif text-[#0B214A] mb-3">Upcoming Events</h2>
                         <p className="text-gray-600 text-lg">Conferences, gatherings, and community initiatives</p>
-                    </div>
-
-                    <div className="mb-8">
-                        <ChristmasFellowshipCard />
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-6">

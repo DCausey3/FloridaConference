@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import '../styles/globals.css';
 import {AnalyticsTracker} from "@/app/AnalyticsTracker";
 import Script from "next/script";
+import ChristmasRibbon from './components/ChristmasRibbon';
 
 export const metadata: Metadata = {
   title: 'Florida Conference Lay Organization',
@@ -34,6 +35,7 @@ export default function RootLayout({
       <AnalyticsTracker />
         <div className="min-h-screen flex flex-col">
 
+          <ChristmasRibbon />
           <Header />
           <main className="flex-1">
             {children}
