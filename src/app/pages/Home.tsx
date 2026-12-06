@@ -5,8 +5,12 @@ import { ChevronRight, BookOpen, Church, Calendar, Video, Copy, Check, MapPin, C
 import PanhandleMap from '../components/PanhandleMap';
 import { Hero } from '../components/Hero';
 import HeroCarousel from '../components/HeroCarousel';
+import GalleryCarousel from '../components/gallery/GalleryCarousel';
+import ElectionBanner from '../components/ElectionBanner';
 import { useState, useEffect } from 'react';
-import { ZOOM_MEETING_ID, ZOOM_LINK, getUpcomingMeetings } from '../../lib/quarterlyMeetings';
+import { ZOOM_MEETING_ID, ZOOM_LINK, getUpcomingMeetings, quarterlyMeetings } from '../../lib/quarterlyMeetings';
+import { CHRISTMAS_FELLOWSHIP as C } from '../../lib/christmasFellowship';
+import { ELECTION } from '../../lib/elections';
 
 // Derived from the function's return type so this works whether or not
 // ../lib/quarterlyMeetings exports a QuarterlyMeeting type.
@@ -15,6 +19,9 @@ type QuarterlyMeeting = ReturnType<typeof getUpcomingMeetings>[number];
 type EventItem = {
     title: string;
     date: string;
+    dateIso: string;
+    label: string;
+    time?: string;
     location?: string;
     description: string;
     featured?: boolean;
@@ -22,21 +29,51 @@ type EventItem = {
 };
 
 const upcomingEvents: EventItem[] = [
-
-    // Add more events here as they're scheduled — they'll render as standard cards
-    // below the featured conference card.
+    {
+        title: C.title,
+        date: C.dateLabel,
+        dateIso: C.isoDate,
+        label: 'Christmas Fellowship',
+        location: C.location,
+        description: `${C.tagline} Tickets are ${C.price}; contact your District Lay President to purchase.`,
+        href: '/events',
+    },
+    ...quarterlyMeetings
+        .filter((meeting) => meeting.date === 'January 31, 2027')
+        .map((meeting) => ({
+            title: meeting.title,
+            date: meeting.date,
+            dateIso: '2027-01-31',
+            label: 'Quarterly Meeting',
+            time: meeting.time,
+            location: meeting.location,
+            description: meeting.description,
+            href: '/events',
+        })),
+    {
+        title: '2027 Conference Elections',
+        date: ELECTION.deadlineLabel,
+        dateIso: ELECTION.deadlineEnd.slice(0, 10),
+        label: 'Letter of Intent Deadline',
+        description: `Submit your Letter of Intent by ${ELECTION.deadlineLabel}. ${ELECTION.deadlineNote}`,
+        href: '/elections',
+    },
 ];
 
 export default function Home() {
     const [copied, setCopied] = useState(false);
     const [upcomingMeetings, setUpcomingMeetings] = useState<QuarterlyMeeting[]>([]);
     const [meetingsLoaded, setMeetingsLoaded] = useState(false);
+    const [activeEvents, setActiveEvents] = useState(upcomingEvents);
 
     // Computed on the client after mount so "upcoming" is based on the visitor's
     // current date (not the date the page was built) and avoids hydration mismatches.
     useEffect(() => {
         setUpcomingMeetings(getUpcomingMeetings());
         setMeetingsLoaded(true);
+        setActiveEvents(
+            upcomingEvents.filter((event) => new Date(`${event.dateIso}T23:59:59`) >= new Date())
+        );
     }, []);
 
     const handleNavigate = (page: string) => {
@@ -129,6 +166,8 @@ export default function Home() {
                     </div>
                 </div>
             </section>
+
+            <ElectionBanner />
 
             {/* Quarterly Zoom Meetings */}
             <section className="bg-[#0B214A] py-20 relative overflow-hidden">
@@ -270,8 +309,8 @@ export default function Home() {
                         <p className="text-gray-600 text-lg">Conferences, gatherings, and community initiatives</p>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-6">
-                        {upcomingEvents.map((event, idx) =>
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {activeEvents.map((event, idx) =>
                             event.featured ? (
                                 <div
                                     key={idx}
@@ -314,11 +353,19 @@ export default function Home() {
                                     key={idx}
                                     className="bg-white rounded-2xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-all"
                                 >
+                                    <span className="inline-flex rounded-full bg-[#C9A227]/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#0B214A] mb-3">
+                                        {event.label}
+                                    </span>
                                     <h3 className="text-xl font-bold text-[#0B214A] mb-2">{event.title}</h3>
                                     <div className="flex flex-col gap-1 text-sm text-gray-600 mb-4">
                                         <span className="flex items-center gap-2">
                                             <Calendar className="w-4 h-4 text-[#C9A227]" /> {event.date}
                                         </span>
+                                        {event.time && (
+                                            <span className="flex items-center gap-2">
+                                                <Clock className="w-4 h-4 text-[#C9A227]" /> {event.time}
+                                            </span>
+                                        )}
                                         {event.location && (
                                             <span className="flex items-center gap-2">
                                                 <MapPin className="w-4 h-4 text-[#C9A227]" /> {event.location}
@@ -338,8 +385,8 @@ export default function Home() {
                             )
                         )}
 
-                        {upcomingEvents.length <= 1 && (
-                            <div className="md:col-span-2 bg-white rounded-2xl p-10 border border-dashed border-gray-300 text-center">
+                        {activeEvents.length === 0 && (
+                            <div className="md:col-span-2 lg:col-span-3 bg-white rounded-2xl p-10 border border-dashed border-gray-300 text-center">
                                 <Calendar className="w-10 h-10 text-[#C9A227] mx-auto mb-3 opacity-50" />
                                 <p className="text-gray-500 text-sm">
                                     More events will be added here as they're scheduled — check back soon.
@@ -358,6 +405,8 @@ export default function Home() {
                     </div>
                 </div>
             </section>
+
+            <GalleryCarousel />
 
             {/* Regional Presence - Our Churches */}
             <PanhandleMap />
